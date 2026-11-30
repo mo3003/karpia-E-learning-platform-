@@ -1,36 +1,65 @@
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, ReactiveFormsModule],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
 export class Login {
-  email = '';
-  password = '';
-  rememberMe = false;
   showPassword = false;
   errorMessage = '';
   successMessage = '';
+
+  // Login Form
+  loginForm;
+
   constructor(
+    private fb: FormBuilder,
     private router: Router,
     private authService: AuthService
-  ) {}
+  ) {
+    this.loginForm = this.fb.group({
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, Validators.minLength(6)]],
+      rememberMe: [false],
+    });
+  }
+
+  // Access Form Controls
+  get email() {
+    return this.loginForm.get('email');
+  }
+
+  get password() {
+    return this.loginForm.get('password');
+  }
+
   // Submit Login Form
   onLogin(): void {
     this.errorMessage = '';
+    this.successMessage = '';
 
-    const success = this.authService.login(this.email, this.password);
+    if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
+      return;
+    }
+
+    const { email, password } = this.loginForm.value;
+
+    const success = this.authService.login(
+      email!,
+      password!
+    );
+
     if (success) {
       this.successMessage = 'Login successful.';
       this.router.navigate(['/']);
     } else {
-      this.successMessage = '';
       this.errorMessage = 'Invalid email or password.';
     }
   }

@@ -14,22 +14,24 @@
       Or
     </div>
     <!-- Login Form -->
-    <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+
       <!-- Email -->
       <div class="mb-[15px]">
         <input
           type="email"
-          name="email"
-          [(ngModel)]="email"
-          #emailInput="ngModel"
+          formControlName="email"
           placeholder="Enter Your Email"
-          required
-          email
           class="box-border h-[42px] w-full rounded-full border-none bg-[#f3f3f3] px-[15px] text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
         />
-        @if (emailInput.invalid && emailInput.touched) {
+
+        @if (email?.invalid && email?.touched) {
           <p class="mt-1 px-3 text-xs text-red-500">
-            Please enter a valid email address.
+            @if (email?.errors?.['required']) {
+              Email is required.
+            } @else if (email?.errors?.['email']) {
+              Please enter a valid email address.
+            }
           </p>
         }
       </div>
@@ -38,12 +40,8 @@
         <div class="relative">
           <input
             [type]="showPassword ? 'text' : 'password'"
-            name="password"
-            [(ngModel)]="password"
-            #passwordInput="ngModel"
+            formControlName="password"
             placeholder="Password"
-            required
-            minlength="6"
             class="box-border h-[42px] w-full rounded-full border-none bg-[#f3f3f3] px-[15px] pr-16 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
           />
           <button
@@ -54,9 +52,14 @@
             {{ showPassword ? 'Hide' : 'Show' }}
           </button>
         </div>
-        @if (passwordInput.invalid && passwordInput.touched) {
+
+        @if (password?.invalid && password?.touched) {
           <p class="mt-1 px-3 text-xs text-red-500">
-            Password must contain at least 6 characters.
+            @if (password?.errors?.['required']) {
+              Password is required.
+            } @else if (password?.errors?.['minlength']) {
+              Password must contain at least 6 characters.
+            }
           </p>
         }
       </div>
@@ -65,8 +68,7 @@
         <label class="flex items-center gap-[5px]">
           <input
             type="checkbox"
-            name="rememberMe"
-            [(ngModel)]="rememberMe"
+            formControlName="rememberMe"
           />
           Remember me
         </label>
@@ -99,8 +101,7 @@
     <div class="my-5 flex items-center gap-3 text-xs text-[#999999] before:h-px before:flex-1 before:bg-[#eeeeee] after:h-px after:flex-1 after:bg-[#eeeeee]">
       Or
     </div>
-  
-    
+
     <!-- Register Link -->
     <p class="mt-[25px] text-center text-[11px] text-[#777777]">
       Don't have an account?
