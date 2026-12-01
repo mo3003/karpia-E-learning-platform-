@@ -1,0 +1,10 @@
+.about-hero {
+  min-height: 250px;
+  background: linear-gradient(110deg, #351344, #4b1761);
+}
+
+@media (max-width: 768px) {
+  .about-hero {
+    min-height: 190px;
+  }
+}

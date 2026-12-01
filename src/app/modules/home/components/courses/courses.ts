@@ -1,60 +1,119 @@
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [FormsModule, RouterLink],
   selector: 'app-courses',
   styleUrl: './courses.css',
   templateUrl: './courses.html',
 })
 export class Courses {
-  courses = [
-    {
-      title: 'Introduction to Cybersecurity',
-      category: 'Beginner',
-      price: '$29',
-      description: 'Learn the fundamentals of cybersecurity and online safety.',
-      icon: '🛡️',
-      color: 'from-purple-600 to-blue-500'
-    },
-    {
-      title: 'Network Security',
-      category: 'Intermediate',
-      price: '$39',
-      description: 'Understand network protection and security techniques.',
-      icon: '🌐',
-      color: 'from-blue-600 to-cyan-400'
-    },
-    {
-      title: 'Ethical Hacking',
-      category: 'Advanced',
-      price: '$49',
-      description: 'Discover ethical hacking and penetration testing.',
-      icon: '💻',
-      color: 'from-gray-900 to-purple-700'
-    },
-    {
-      title: 'Cloud Security',
-      category: 'Intermediate',
-      price: '$35',
-      description: 'Learn how to protect cloud applications and data.',
-      icon: '☁️',
-      color: 'from-blue-700 to-indigo-500'
-    },
-    {
-      title: 'Cryptography',
-      category: 'Advanced',
-      price: '$45',
-      description: 'Explore encryption and modern data protection.',
-      icon: '🔐',
-      color: 'from-cyan-600 to-blue-700'
-    },
-    {
-      title: 'Cybersecurity Fundamentals',
-      category: 'Beginner',
-      price: '$29',
-      description: 'Build your knowledge of digital security.',
-      icon: '🔍',
-      color: 'from-indigo-700 to-blue-500'
-    }
+  searchTerm = '';
+  selectedCategory = 'All';
+  visibleCourses = 6;
+  categories = [
+    'All',
+    'Web Development',
+    'Programming',
+    'Cybersecurity',
+    'Database',
+    'UX / UI design',
   ];
+  courses = [
+     {
+      id: 1,
+      title: 'Complete Web Development Bootcamp',
+      category: 'Web Development',
+      instructor: 'John Smith',
+      price: 49.99,
+      rating: 4.8,
+      duration: '12 weeks',
+      students: 1200,
+      lessons: 45,
+      image: '/img/course-1.png',
+    },
+    {
+      id: 2,
+      title: 'Introduction to Python Programming',
+      category: 'Programming',
+      instructor: 'David Lee',
+      price: 39.99,
+      rating: 4.7,
+      duration: '8 weeks',
+      students: 950,
+      lessons: 32,
+      image: '/img/course-2.png',
+    },
+    {
+      id: 3,
+      title: 'Cybersecurity Fundamentals',
+      category: 'Cybersecurity',
+      instructor: 'Sarah Johnson',
+      price: 59.99,
+      rating: 4.9,
+      duration: '10 weeks',
+      students: 1500,
+      lessons: 40,
+      image: '/img/course-3.png',
+    },
+    {
+      id: 4,
+      title: 'Mastering Database Management',
+      category: 'Database',
+      instructor: 'Michael Brown',
+      price: 44.99,
+      rating: 4.6,
+      duration: '6 weeks',
+      students: 800,
+      lessons: 28,
+      image: '/img/course-4.png',
+    },
+    {
+      id: 5,
+      title: 'UI/UX Design for Beginners',
+      category: 'UI/UX Design',
+      instructor: 'Emily Davis',
+      price: 34.99,
+      rating: 4.8,
+      duration: '7 weeks',
+      students: 1100,
+      lessons: 30,
+      image: '/img/course-5.png',
+    },
+    {
+      id: 6,
+      title: 'Advanced JavaScript',
+      category: 'Programming',
+      instructor: 'Robert Wilson',
+      price: 54.99,
+      rating: 4.9,
+      duration: '9 weeks',
+      students: 1300,
+      lessons: 38,
+      image: '/img/course-6.png',
+    },
+  ];
+  get filteredCourses(){
+    return this.courses.filter((course) => {
+      const matchesSearch = 
+        course.title.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+        course.instructor.toLowerCase().includes(this.searchTerm.toLowerCase());
+      const matchesCategory = 
+        this.selectedCategory === 'All' ||
+        course.category === this.selectedCategory;
+      return matchesSearch && matchesCategory;
+    });
+  }
+  get displayedCourse(){
+    return this.filteredCourses.slice(0, this.visibleCourses);
+  }
+  loadMore(){
+    this.visibleCourses += 3;
+  }
+  constructor() {
+  console.log('All courses:', this.courses);
+  console.log('Filtered courses:', this.filteredCourses);
+  console.log('Displayed courses:', this.displayedCourse);
+}
 }

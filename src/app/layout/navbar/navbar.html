@@ -29,22 +29,26 @@
       </a>
       <!-- Navigation Links -->
       <div class="hidden items-center gap-8 md:flex">
-        <a href="/" class="text-base font-semibold text-orange-600 hover:text-orange-600">
+        <a routerLink="/" class="text-base font-semibold text-orange-600 hover:text-orange-600">
           Home
         </a>
-        <a href="#courses" class="text-base font-semibold text-gray-800 hover:text-orange-600">
+        <a
+          routerLink="/courses"
+          routerLinkActive="text-orange-600"
+          class="text-base font-semibold text-gray-800 hover:text-orange-600"
+        >
           Courses
         </a>
-        <a href="#about" class="text-base font-semibold text-gray-800 hover:text-orange-600">
+        <a routerLink="/about" class="text-base font-semibold text-gray-800 hover:text-orange-600">
           About Us
         </a>
-        <a href="#contact" class="text-base font-semibold text-gray-800 hover:text-orange-600">
+        <a routerLink="/contact" routerLinkActive="text-orange-600" class="text-base font-semibold text-gray-800 hover:text-orange-600">
           Contact Us
         </a>
       </div>
       <!-- Login -->
       <a
-        href="/login"
+        routerLink="/login"
         class="flex items-center gap-2 text-base font-semibold text-gray-800 hover:text-orange-600"
       >
         <svg

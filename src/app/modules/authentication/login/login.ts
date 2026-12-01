@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
 
@@ -16,7 +16,7 @@ export class Login {
   successMessage = '';
 
   // Login Form
-  loginForm;
+  loginForm: FormGroup;
 
   constructor(
     private fb: FormBuilder,
@@ -62,5 +62,7 @@ export class Login {
     } else {
       this.errorMessage = 'Invalid email or password.';
     }
+    // const loginData = this.loginForm.value;
+    // console.log('Login Data:', loginData);
   }
 }
