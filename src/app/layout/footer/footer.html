@@ -3,15 +3,15 @@
   <div class="mx-auto max-w-7xl px-6 text-center">
     <!-- Navigation -->
     <div class="mb-9 flex flex-wrap items-center justify-center gap-[18px] sm:gap-9">
-      <a
-        href="/"
-        class="text-xl text-gray-300 no-underline transition-colors duration-200 hover:text-orange-400"
-      >
-        Home
+      <a routerLink="/" routerLinkActive="text-orange-600"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="text-base font-semibold text-gray-800 hover:text-orange-600">
+          Home
       </a>
       <a
-        href="#courses"
-        class="text-xl text-gray-300 no-underline transition-colors duration-200 hover:text-orange-400"
+        routerLink="/courses"
+        routerLinkActive="text-orange-600"
+        class="text-base font-semibold text-gray-800 hover:text-orange-600"
       >
         Courses
       </a>
@@ -20,18 +20,12 @@
         alt="KAPIA Logo"
         class="h-[60px] w-20 object-contain sm:w-[100px]"
       />
-      <a
-        href="#about"
-        class="text-xl text-gray-300 no-underline transition-colors duration-200 hover:text-orange-400"
-      >
-        About Us
-      </a>
-      <a
-        href="#contact"
-        class="text-xl text-gray-300 no-underline transition-colors duration-200 hover:text-orange-400"
-      >
-        Contact
-      </a>
+      <a routerLink="/about" routerLinkActive="text-orange-600" class="text-base font-semibold text-gray-800 hover:text-orange-600">
+          About Us
+        </a>
+      <a routerLink="/contact" routerLinkActive="text-orange-600" class="text-base font-semibold text-gray-800 hover:text-orange-600">
+          Contact Us
+        </a>
     </div>
     <!-- Contact Information -->
     <div class="mx-auto mb-8 max-w-[500px] text-center text-[13px] leading-[1.8] text-gray-300 sm:text-[15px]">
