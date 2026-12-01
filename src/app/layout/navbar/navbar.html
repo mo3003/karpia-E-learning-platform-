@@ -29,7 +29,9 @@
       </a>
       <!-- Navigation Links -->
       <div class="hidden items-center gap-8 md:flex">
-        <a routerLink="/" class="text-base font-semibold text-orange-600 hover:text-orange-600">
+        <a routerLink="/" routerLinkActive="text-orange-600"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="text-base font-semibold text-gray-800 hover:text-orange-600">
           Home
         </a>
         <a
@@ -39,7 +41,7 @@
         >
           Courses
         </a>
-        <a routerLink="/about" class="text-base font-semibold text-gray-800 hover:text-orange-600">
+        <a routerLink="/about" routerLinkActive="text-orange-600" class="text-base font-semibold text-gray-800 hover:text-orange-600">
           About Us
         </a>
         <a routerLink="/contact" routerLinkActive="text-orange-600" class="text-base font-semibold text-gray-800 hover:text-orange-600">
