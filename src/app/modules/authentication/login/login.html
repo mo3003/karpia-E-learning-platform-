@@ -17,6 +17,10 @@
       Account Login
     </h2>
 
+    @if (noticeMessage) {
+      <p class="mb-4 text-center text-sm text-purple-700">{{ noticeMessage }}</p>
+    }
+
     <!-- Divider -->
     <div class="my-7 flex items-center gap-4 text-sm text-[#999999] before:h-px before:flex-1 before:bg-[#eeeeee] after:h-px after:flex-1 after:bg-[#eeeeee]">
       Or
@@ -130,6 +134,7 @@
 
       <a
         routerLink="/register"
+        [queryParams]="registerQueryParams"
         class="font-semibold text-[#49358c] hover:underline"
       >
         Create an account

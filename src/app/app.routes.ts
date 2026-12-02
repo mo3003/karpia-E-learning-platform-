@@ -2,9 +2,14 @@ import { Routes } from '@angular/router';
 import { Login } from './modules/authentication/login/login';
 import { Home } from './modules/home/home';
 import { Register } from './modules/authentication/register/register';
+import { Dashboard } from './modules/student/dashboard/dashboard';
+import { Profile } from './modules/student/profile/profile';
+import { Dashboard as AdminDashboard } from './modules/admin/dashboard/dashboard';
+import { CourseDetails } from './modules/home/components/course-details/course-details';
 import { Courses } from './modules/home/components/courses/courses';
 import { About } from './modules/about/about';
 import { Contact } from './modules/contact/contact';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -13,7 +18,21 @@ export const routes: Routes = [
   },
   {
     path: 'courses',
-    component: Courses
+    component: Courses,
+    pathMatch: 'full'
+  },
+  {
+    path: 'courses/:id',
+    component: CourseDetails,
+    canActivate: [authGuard]
+  },
+  {
+    path: 'about',
+    component: About
+  },
+  {
+    path: 'contact',
+    component: Contact
   },
   {
     path: 'login',
@@ -24,18 +43,16 @@ export const routes: Routes = [
     component: Register
   },
   {
-    path: 'course-details/:id',
-    loadComponent: () =>
-      import('./modules/home/components/course-details/course-details')
-        .then(m => m.CourseDetails)
+    path: 'student/dashboard',
+    component: Dashboard
   },
   {
-    path: 'about',
-    component: About
+    path: 'student/profile',
+    component: Profile
   },
   {
-    path: 'contact',
-    component: Contact
+    path: 'admin/dashboard',
+    component: AdminDashboard
   },
   {
     path: '**',

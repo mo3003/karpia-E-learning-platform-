@@ -67,7 +67,10 @@
     <div class="grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
 
       @for (course of displayedCourse; track course.id) {
-        <article class="group min-w-0">
+        <article
+          class="group min-w-0 cursor-pointer"
+          [routerLink]="['/courses', course.id]"
+        >
 
           <!-- Course Image -->
           <div class="mb-3 h-48 overflow-hidden rounded-xl bg-gray-100">
@@ -121,13 +124,6 @@
               {{ course.students }} Students
             </span>
           </div>
-
-          <a
-            [routerLink]="['/course-details', course.id]"
-            class="mt-4 inline-block text-sm font-semibold text-purple-700 hover:text-orange-500"
-          >
-            View Course →
-          </a>
 
         </article>
       } @empty {

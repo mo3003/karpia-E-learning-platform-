@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
 
 @Component({
@@ -14,6 +14,8 @@ export class Login {
   showPassword = false;
   errorMessage = '';
   successMessage = '';
+  noticeMessage = '';
+  registerQueryParams: Record<string, string> = {};
 
   // Login Form
   loginForm: FormGroup;
@@ -21,8 +23,16 @@ export class Login {
   constructor(
     private fb: FormBuilder,
     private router: Router,
+    private route: ActivatedRoute,
     private authService: AuthService
   ) {
+    if (this.route.snapshot.queryParamMap.has('returnUrl')) {
+      this.noticeMessage = 'Please log in to view this course.';
+      const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+      if (returnUrl) {
+        this.registerQueryParams = { returnUrl };
+      }
+    }
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
@@ -51,18 +61,23 @@ export class Login {
 
     const { email, password } = this.loginForm.value;
 
-    const success = this.authService.login(
-      email!,
-      password!
-    );
-
-    if (success) {
-      this.successMessage = 'Login successful.';
-      this.router.navigate(['/']);
-    } else {
-      this.errorMessage = 'Invalid email or password.';
-    }
+    this.authService.login(email!, password!).subscribe({
+      next: () => {
+        this.successMessage = 'Login successful.';
+        this.router.navigateByUrl(this.getReturnUrl());
+      },
+      error: () => {
+        this.errorMessage = 'Invalid email or password.';
+      },
+    });
     // const loginData = this.loginForm.value;
     // console.log('Login Data:', loginData);
+  }
+
+  private getReturnUrl(): string {
+    const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+    return returnUrl?.startsWith('/') && !returnUrl.startsWith('//')
+      ? returnUrl
+      : '/student/profile';
   }
 }
