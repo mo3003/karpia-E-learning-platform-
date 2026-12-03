@@ -6,4 +6,8 @@ import { Component } from '@angular/core';
   styleUrl: './categories.css',
   templateUrl: './categories.html',
 })
-export class Categories {}
+export class Categories {
+  isLoading = false;
+  errorMessage = '';
+  categories: any[] = [];
+}

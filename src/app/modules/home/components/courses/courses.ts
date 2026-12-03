@@ -10,10 +10,10 @@ import { RouterLink } from '@angular/router';
 })
 export class Courses {
   searchTerm = '';
-  selectedCategory = 'All';
+  selectedCategory = 'All Categories';
   visibleCourses = 6;
   categories = [
-    'All',
+    'All Categories',
     'Web Development',
     'Programming',
     'Cybersecurity',

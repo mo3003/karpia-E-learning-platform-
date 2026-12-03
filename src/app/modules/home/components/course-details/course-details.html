@@ -1,6 +1,5 @@
 <!-- Course Hero -->
 <section class="relative bg-[#351344] px-6 pb-0 pt-12">
-
   <!-- Course Banner -->
   <div class="relative z-10 mx-auto max-w-5xl translate-y-12">
     <img
@@ -9,38 +8,29 @@
       class="h-64 w-full rounded-xl object-cover shadow-xl md:h-[420px]"
     />
   </div>
-
 </section>
-
 <!-- Course Information -->
 <section class="bg-white px-6 pb-12 pt-20">
   <div class="mx-auto max-w-4xl text-center">
-
     <h1 class="mb-4 text-2xl font-bold text-[#351344] md:text-3xl">
       {{ course.title }}
     </h1>
-
     <p class="mx-auto max-w-3xl text-xs leading-6 text-gray-500 md:text-sm">
       {{ course.description }}
     </p>
-
     <div class="mt-5 flex flex-wrap justify-center gap-5 text-sm text-gray-500">
       <span>⭐ {{ course.rating }} Rating</span>
       <span>◷ {{ course.duration }}</span>
       <span>♙ {{ course.students }} Students</span>
       <span>{{ course.lessons }} Lessons</span>
     </div>
-
   </div>
 </section>
-
 <!-- Course Modules -->
 <section class="bg-white px-6 pb-16 pt-6">
   <div class="mx-auto max-w-3xl">
-
     @for (module of modules; track module.title; let i = $index) {
       <div class="border-b border-gray-200">
-
         <!-- Module Header -->
         <button
           type="button"
@@ -50,36 +40,28 @@
           <span class="text-sm font-semibold text-[#351344]">
             {{ module.title }}
           </span>
-
           <span class="text-lg text-purple-700">
             {{ expandedModule === i ? '−' : '+' }}
           </span>
         </button>
-
         <!-- Module Lessons -->
         @if (expandedModule === i) {
           <div class="pb-4">
-
             @for (lesson of module.lessons; track lesson; let j = $index) {
-
               @if (i === 0 && j === 0) {
                 <!-- First Lesson Preview -->
                 <div class="mb-3">
-
                   <div class="mb-2 flex items-center justify-between">
                     <span class="text-xs font-medium text-gray-800">
                       {{ lesson }}
                     </span>
-
                     <span class="text-xs text-orange-500">◉</span>
                   </div>
-
                   <img
                     src="/img/lesson-preview.png"
                     alt="Course lesson preview"
                     class="mx-auto max-h-64 w-full rounded-lg object-cover"
                   />
-
                 </div>
               } @else {
                 <!-- Other Lessons -->
@@ -87,34 +69,25 @@
                   <span class="text-xs text-gray-700">
                     {{ lesson }}
                   </span>
-
                   <span class="text-sm text-orange-500">⊕</span>
                 </div>
               }
-
             }
-
           </div>
         }
-
       </div>
     }
-
   </div>
 </section>
-
 <!-- Related Courses -->
 <section class="bg-[#F8F8F8] px-6 py-14">
   <div class="mx-auto max-w-6xl">
-
     <!-- Section Heading -->
     <h2 class="mb-10 text-center text-2xl font-bold text-gray-900">
       Related <span class="text-orange-500">Courses</span>
     </h2>
-
     <!-- Course Grid -->
     <div class="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-
       <!-- Course 1 -->
       <article class="group min-w-0">
         <div class="mb-3 h-40 overflow-hidden rounded-xl">
@@ -124,27 +97,22 @@
             class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
           />
         </div>
-
         <div class="mb-2 flex items-center justify-between">
           <span class="text-xs text-orange-400">★★★★★ <span class="text-gray-500">4.8</span></span>
           <span class="text-sm font-semibold text-orange-500">$75.00</span>
         </div>
-
         <h3 class="mb-2 text-sm font-bold text-gray-900">
           Introduction to Cybersecurity
         </h3>
-
         <p class="mb-3 text-xs leading-5 text-gray-500">
           Learn the fundamentals of cybersecurity and understand common online threats.
         </p>
-
         <div class="flex flex-wrap gap-3 border-t border-gray-200 pt-3 text-[10px] text-gray-500">
           <span>◷ 15 Videos</span>
           <span>◷ 43:00 hours</span>
           <span>▤ 5 Lessons</span>
         </div>
       </article>
-
       <!-- Course 2 -->
       <article class="group min-w-0">
         <div class="mb-3 h-40 overflow-hidden rounded-xl">
@@ -154,27 +122,22 @@
             class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
           />
         </div>
-
         <div class="mb-2 flex items-center justify-between">
           <span class="text-xs text-orange-400">★★★★★ <span class="text-gray-500">4.5</span></span>
           <span class="text-sm font-semibold text-orange-500">$75.00</span>
         </div>
-
         <h3 class="mb-2 text-sm font-bold text-gray-900">
           Network Security
         </h3>
-
         <p class="mb-3 text-xs leading-5 text-gray-500">
           Explore network protection, security systems, and network vulnerabilities.
         </p>
-
         <div class="flex flex-wrap gap-3 border-t border-gray-200 pt-3 text-[10px] text-gray-500">
           <span>◷ 15 Videos</span>
           <span>◷ 43:00 hours</span>
           <span>▤ 5 Lessons</span>
         </div>
       </article>
-
       <!-- Course 3 -->
       <article class="group min-w-0">
         <div class="mb-3 h-40 overflow-hidden rounded-xl">
@@ -184,27 +147,22 @@
             class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
           />
         </div>
-
         <div class="mb-2 flex items-center justify-between">
           <span class="text-xs text-orange-400">★★★★★ <span class="text-gray-500">4.5</span></span>
           <span class="text-sm font-semibold text-orange-500">$75.00</span>
         </div>
-
         <h3 class="mb-2 text-sm font-bold text-gray-900">
           Cybersecurity Risk Management
         </h3>
-
         <p class="mb-3 text-xs leading-5 text-gray-500">
           Understand cybersecurity risks and learn how to manage them.
         </p>
-
         <div class="flex flex-wrap gap-3 border-t border-gray-200 pt-3 text-[10px] text-gray-500">
           <span>◷ 18 Videos</span>
           <span>◷ 43:00 hours</span>
           <span>▤ 5 Lessons</span>
         </div>
       </article>
-
       <!-- Course 4 -->
       <article class="group min-w-0">
         <div class="mb-3 h-40 overflow-hidden rounded-xl">
@@ -214,27 +172,22 @@
             class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
           />
         </div>
-
         <div class="mb-2 flex items-center justify-between">
           <span class="text-xs text-orange-400">★★★★★ <span class="text-gray-500">4.8</span></span>
           <span class="text-sm font-semibold text-orange-500">$75.00</span>
         </div>
-
         <h3 class="mb-2 text-sm font-bold text-gray-900">
           Ethical Hacking and Penetration Testing
         </h3>
-
         <p class="mb-3 text-xs leading-5 text-gray-500">
           Discover ethical hacking techniques and penetration testing fundamentals.
         </p>
-
         <div class="flex flex-wrap gap-3 border-t border-gray-200 pt-3 text-[10px] text-gray-500">
           <span>◷ 15 Videos</span>
           <span>◷ 43:00 hours</span>
           <span>▤ 5 Lessons</span>
         </div>
       </article>
-
       <!-- Course 5 -->
       <article class="group min-w-0">
         <div class="mb-3 h-40 overflow-hidden rounded-xl">
@@ -244,27 +197,22 @@
             class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
           />
         </div>
-
         <div class="mb-2 flex items-center justify-between">
           <span class="text-xs text-orange-400">★★★★★ <span class="text-gray-500">4.8</span></span>
           <span class="text-sm font-semibold text-orange-500">$75.00</span>
         </div>
-
         <h3 class="mb-2 text-sm font-bold text-gray-900">
           Cloud Security
         </h3>
-
         <p class="mb-3 text-xs leading-5 text-gray-500">
           Learn cloud security concepts and how to protect cloud environments.
         </p>
-
         <div class="flex flex-wrap gap-3 border-t border-gray-200 pt-3 text-[10px] text-gray-500">
           <span>◷ 15 Videos</span>
           <span>◷ 43:00 hours</span>
           <span>▤ 5 Lessons</span>
         </div>
       </article>
-
       <!-- Course 6 -->
       <article class="group min-w-0">
         <div class="mb-3 h-40 overflow-hidden rounded-xl">
@@ -274,29 +222,23 @@
             class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
           />
         </div>
-
         <div class="mb-2 flex items-center justify-between">
           <span class="text-xs text-orange-400">★★★★★ <span class="text-gray-500">4.5</span></span>
           <span class="text-sm font-semibold text-orange-500">$75.00</span>
         </div>
-
         <h3 class="mb-2 text-sm font-bold text-gray-900">
           Cybersecurity Law and Regulations
         </h3>
-
         <p class="mb-3 text-xs leading-5 text-gray-500">
           Explore cybersecurity laws, policies, and digital regulations.
         </p>
-
         <div class="flex flex-wrap gap-3 border-t border-gray-200 pt-3 text-[10px] text-gray-500">
           <span>◷ 15 Videos</span>
           <span>◷ 43:00 hours</span>
           <span>▤ 5 Lessons</span>
         </div>
       </article>
-
     </div>
-
     <!-- Browse Courses -->
     <div class="mt-10 text-center">
       <a
@@ -306,7 +248,6 @@
         Browse All Courses
       </a>
     </div>
-
   </div>
 </section>
 

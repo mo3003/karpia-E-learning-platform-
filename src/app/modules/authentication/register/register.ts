@@ -5,7 +5,7 @@ import {
   AuthService,
   StudentRegisterRequest,
   StudentRegisterResponse,
-} from '../../../core/services/auth.service';
+} from '../../../services/auth.service';
 
 @Component({
   selector: 'app-register',
@@ -32,22 +32,28 @@ export class Register {
     private route: ActivatedRoute,
     private authService: AuthService
   ) {}
-
   ngOnInit(): void {
     const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
-
     if (returnUrl) {
       this.loginQueryParams = { returnUrl };
     }
   }
   onRegister(): void {
     this.errorMessage = '';
-
     if (this.password !== this.confirmPassword) {
       this.errorMessage = 'Passwords do not match.';
       return;
     }
-
+    if (!/^[0-9]{8,15}$/.test(this.phoneNumber)) {
+      this.errorMessage = 'Phone number must contain 8–15 digits only.';
+      return;
+    }
+    if (
+      !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(this.email)
+    ) {
+      this.errorMessage = 'Please enter a valid email address.';
+      return;
+    }
     const data: StudentRegisterRequest = {
       username: this.username,
       email: this.email,
@@ -61,7 +67,14 @@ export class Register {
     this.authService.register(data).subscribe({
       next: (response: StudentRegisterResponse) => {
         console.log('Registration successful:', response);
-        this.router.navigateByUrl(this.getReturnUrl());
+        // Registration does not return a session token, so sign in with the
+        // newly created credentials before opening the profile.
+        this.authService.login(data.email, data.password).subscribe({
+          next: () => this.router.navigateByUrl(this.getReturnUrl()),
+          error: () => this.router.navigate(['/login'], {
+            queryParams: { registered: 'true' },
+          }),
+        });
       },
       error: (error) => {
         console.error('Registration error:', error);

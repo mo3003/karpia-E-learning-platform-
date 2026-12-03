@@ -25,10 +25,8 @@
     <div class="my-7 flex items-center gap-4 text-sm text-[#999999] before:h-px before:flex-1 before:bg-[#eeeeee] after:h-px after:flex-1 after:bg-[#eeeeee]">
       Or
     </div>
-
     <!-- Login Form -->
     <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
-
       <!-- Email -->
       <div class="mb-6">
         <input
@@ -100,7 +98,7 @@
 
       <!-- Error Message -->
       @if (errorMessage) {
-        <p class="mb-4 text-center text-sm text-red-500">
+        <p class="mb-4 text-center text-sm text-red-500" role="alert" aria-live="assertive">
           {{ errorMessage }}
         </p>
       }
@@ -115,12 +113,16 @@
       <!-- Login Button -->
       <button
         type="submit"
-        [disabled]="loginForm.invalid"
-        class="h-[52px] w-full cursor-pointer rounded-full bg-[#49358c] text-base font-semibold text-white transition-colors hover:bg-[#35236f] disabled:cursor-not-allowed disabled:opacity-50"
+        [disabled]="loginForm.invalid || isSubmitting"
+        class="flex h-[52px] w-full cursor-pointer items-center justify-center rounded-full bg-[#49358c] text-base font-semibold text-white transition-colors hover:bg-[#35236f] disabled:cursor-not-allowed disabled:opacity-50"
       >
-        LOGIN
+        @if (isSubmitting) {
+          <span class="mr-2 h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent"></span>
+          SIGNING IN...
+        } @else {
+          LOGIN
+        }
       </button>
-
     </form>
 
     <!-- Divider -->

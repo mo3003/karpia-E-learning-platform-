@@ -58,20 +58,30 @@
         />
       </div>
 
-      <!-- Email -->
+     <!-- Email -->
       <input
         type="email"
         name="email"
-        autocomplete="off"
         [(ngModel)]="email"
         placeholder="Enter Your Email"
         required
         email
         maxlength="150"
+        pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+        #emailInput="ngModel"
         class="h-[42px] w-full rounded-full bg-[#f3f3f3] px-4 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
       />
 
-      <!-- Phone Number -->
+      @if (emailInput.invalid && emailInput.touched) {
+        <p class="text-xs text-red-500">
+          @if (emailInput.errors?.['required']) {
+            Email is required.
+          } @else {
+            Please enter a valid email address (example@gmail.com).
+          }
+        </p>
+      }
+     <!-- Phone Number -->
       <input
         type="tel"
         name="phoneNumber"
@@ -79,8 +89,18 @@
         placeholder="Enter Phone Number"
         required
         minlength="8"
+        maxlength="15"
+        pattern="[0-9]{8,15}"
+        inputmode="numeric"
+        (input)="phoneNumber = phoneNumber.replace(/[^0-9]/g, '')"
+        #phoneInput="ngModel"
         class="h-[42px] w-full rounded-full bg-[#f3f3f3] px-4 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
       />
+      @if (phoneInput.invalid && phoneInput.touched) {
+        <p class="text-xs text-red-500">
+          Please enter a valid phone number.
+        </p>
+      }
 
       <!-- Gender -->
       <select
@@ -99,9 +119,10 @@
           [type]="showPassword ? 'text' : 'password'"
           name="password"
           [(ngModel)]="password"
-          placeholder="Create Password (minimum 8 characters)"
+          placeholder="Create Password"
           required
           minlength="8"
+          #passwordInput="ngModel"
           class="h-[42px] w-full rounded-full bg-[#f3f3f3] px-4 pr-16 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
         />
 
@@ -113,6 +134,18 @@
           {{ showPassword ? 'Hide' : 'Show' }}
         </button>
       </div>
+
+      @if (passwordInput.invalid && passwordInput.touched) {
+        <p class="text-xs text-red-500">
+          @if (passwordInput.errors?.['required']) {
+            Password is required.
+          } @else if (passwordInput.errors?.['minlength']) {
+            Password must contain at least 8 characters.
+          } @else if (passwordInput.errors?.['maxlength']) {
+            Password cannot exceed 100 characters.
+          }
+        </p>
+      }
 
       <!-- Confirm Password -->
       <div class="relative">

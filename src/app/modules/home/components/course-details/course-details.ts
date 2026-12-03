@@ -95,7 +95,7 @@ export class CourseDetails {
 
   modules = [
     {
-      title: 'Module 1: Fundamentals of Cybersecurity',
+      title: 'Chapter 1: Fundamentals of Cybersecurity',
       lessons: [
         'What Is Cybersecurity?',
         'Types of Cyber Threats',
@@ -103,7 +103,7 @@ export class CourseDetails {
       ],
     },
     {
-      title: 'Module 2: Understanding the Risk Landscape',
+      title: 'Chapter 2: Understanding the Risk Landscape',
       lessons: [
         'Common Cyber Attacks',
         'Risk Assessment',
@@ -111,7 +111,7 @@ export class CourseDetails {
       ],
     },
     {
-      title: 'Module 3: Cybersecurity for Organizations',
+      title: 'Chapter 3: Cybersecurity for Organizations',
       lessons: [
         'Network Security',
         'Access Control',
@@ -119,7 +119,7 @@ export class CourseDetails {
       ],
     },
     {
-      title: 'Module 4: Protecting Systems and Networks',
+      title: 'Chapter 4: Protecting Systems and Networks',
       lessons: [
         'Firewalls',
         'Encryption',
