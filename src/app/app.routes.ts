@@ -4,7 +4,6 @@ import { Home } from './modules/home/home';
 import { Register } from './modules/authentication/register/register';
 import { Dashboard } from './modules/student/dashboard/dashboard';
 import { Profile } from './modules/student/profile/profile';
-import { Dashboard as AdminDashboard } from './modules/admin/dashboard/dashboard';
 import { CourseDetails } from './modules/home/components/course-details/course-details';
 import { Courses } from './modules/home/components/courses/courses';
 import { About } from './modules/about/about';
@@ -49,10 +48,6 @@ export const routes: Routes = [
   {
     path: 'student/profile',
     component: Profile
-  },
-  {
-    path: 'admin/dashboard',
-    component: AdminDashboard
   },
   {
     path: '**',
