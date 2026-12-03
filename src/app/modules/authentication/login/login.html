@@ -1,8 +1,5 @@
-
 <section class="flex min-h-[750px] w-full items-center justify-center bg-[#f5f5f5] px-5 py-20">
-
   <div class="relative box-border w-full max-w-[550px] rounded-xl bg-white px-8 pb-10 pt-16 shadow-[0_2px_12px_rgb(0_0_0_/_5%)] sm:px-12 sm:pb-12">
-
     <!-- Logo -->
     <div class="absolute left-1/2 top-[-40px] -translate-x-1/2">
       <img
@@ -11,16 +8,13 @@
         class="h-[95px] w-[95px] object-contain"
       />
     </div>
-
     <!-- Heading -->
     <h2 class="mb-8 text-center text-2xl font-bold text-[#241b3b] sm:text-3xl">
       Account Login
     </h2>
-
     @if (noticeMessage) {
       <p class="mb-4 text-center text-sm text-purple-700">{{ noticeMessage }}</p>
     }
-
     <!-- Divider -->
     <div class="my-7 flex items-center gap-4 text-sm text-[#999999] before:h-px before:flex-1 before:bg-[#eeeeee] after:h-px after:flex-1 after:bg-[#eeeeee]">
       Or
@@ -35,7 +29,6 @@
           placeholder="Enter Your Email"
           class="box-border h-[52px] w-full rounded-full border-none bg-[#f3f3f3] px-6 text-base outline-none focus:ring-1 focus:ring-[#67449a]"
         />
-
         @if (email?.invalid && email?.touched) {
           <p class="mt-2 px-4 text-sm text-red-500">
             @if (email?.errors?.['required']) {
@@ -46,7 +39,6 @@
           </p>
         }
       </div>
-
       <!-- Password -->
       <div class="mb-6">
         <div class="relative">
@@ -56,7 +48,6 @@
             placeholder="Password"
             class="box-border h-[52px] w-full rounded-full border-none bg-[#f3f3f3] px-6 pr-20 text-base outline-none focus:ring-1 focus:ring-[#67449a]"
           />
-
           <button
             type="button"
             (click)="showPassword = !showPassword"
@@ -65,7 +56,6 @@
             {{ showPassword ? 'Hide' : 'Show' }}
           </button>
         </div>
-
         @if (password?.invalid && password?.touched) {
           <p class="mt-2 px-4 text-sm text-red-500">
             @if (password?.errors?.['required']) {
@@ -76,7 +66,6 @@
           </p>
         }
       </div>
-
       <!-- Remember Me -->
       <div class="my-6 flex items-center justify-between text-sm">
         <label class="flex cursor-pointer items-center gap-2 text-[#555555]">
@@ -87,7 +76,6 @@
           />
           Remember me
         </label>
-
         <a
           href="#"
           class="text-[#e94e17] hover:underline"
@@ -95,21 +83,18 @@
           Forgot Password?
         </a>
       </div>
-
       <!-- Error Message -->
       @if (errorMessage) {
         <p class="mb-4 text-center text-sm text-red-500" role="alert" aria-live="assertive">
           {{ errorMessage }}
         </p>
       }
-
       <!-- Success Message -->
       @if (successMessage) {
         <p class="mb-4 text-center text-sm text-green-600">
           {{ successMessage }}
         </p>
       }
-
       <!-- Login Button -->
       <button
         type="submit"
@@ -124,16 +109,13 @@
         }
       </button>
     </form>
-
     <!-- Divider -->
     <div class="my-7 flex items-center gap-4 text-sm text-[#999999] before:h-px before:flex-1 before:bg-[#eeeeee] after:h-px after:flex-1 after:bg-[#eeeeee]">
       Or
     </div>
-
     <!-- Register Link -->
     <p class="mt-8 text-center text-sm text-[#777777]">
       Don't have an account?
-
       <a
         routerLink="/register"
         [queryParams]="registerQueryParams"
@@ -142,6 +124,5 @@
         Create an account
       </a>
     </p>
-
   </div>
 </section>

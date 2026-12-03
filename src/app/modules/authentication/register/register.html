@@ -1,6 +1,5 @@
 <section class="flex min-h-screen w-full items-center justify-center bg-[#f5f5f5] px-5 py-16">
   <div class="relative my-8 w-full max-w-[460px] rounded-lg bg-white px-6 pb-8 pt-12 shadow-md sm:px-9">
-
     <!-- Logo -->
     <div class="absolute left-1/2 top-[-30px] -translate-x-1/2">
       <img
@@ -9,18 +8,14 @@
         class="h-[75px] w-[75px] object-contain"
       />
     </div>
-
     <!-- Heading -->
     <h2 class="mb-3 text-center text-2xl font-bold text-[#241b3b]">
       Create Account
     </h2>
-
     <p class="mb-6 text-center text-sm text-gray-500">
       Join KAPIA and start your learning journey.
     </p>
-
     <form (ngSubmit)="onRegister()" #registerForm="ngForm" class="space-y-4" autocomplete="off">
-
       <!-- Username -->
       <input
         type="text"
@@ -32,7 +27,6 @@
         maxlength="100"
         class="h-[42px] w-full rounded-full bg-[#f3f3f3] px-4 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
       />
-
       <!-- First Name and Last Name -->
       <div class="grid grid-cols-2 gap-3">
         <input
@@ -45,7 +39,6 @@
           maxlength="100"
           class="h-[42px] min-w-0 w-full rounded-full bg-[#f3f3f3] px-4 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
         />
-
         <input
           type="text"
           name="lastName"
@@ -57,7 +50,6 @@
           class="h-[42px] min-w-0 w-full rounded-full bg-[#f3f3f3] px-4 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
         />
       </div>
-
      <!-- Email -->
       <input
         type="email"
@@ -71,7 +63,6 @@
         #emailInput="ngModel"
         class="h-[42px] w-full rounded-full bg-[#f3f3f3] px-4 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
       />
-
       @if (emailInput.invalid && emailInput.touched) {
         <p class="text-xs text-red-500">
           @if (emailInput.errors?.['required']) {
@@ -101,7 +92,6 @@
           Please enter a valid phone number.
         </p>
       }
-
       <!-- Gender -->
       <select
         name="gender"
@@ -112,7 +102,6 @@
         <option value="MALE">Male</option>
         <option value="FEMALE">Female</option>
       </select>
-
       <!-- Password -->
       <div class="relative">
         <input
@@ -125,7 +114,6 @@
           #passwordInput="ngModel"
           class="h-[42px] w-full rounded-full bg-[#f3f3f3] px-4 pr-16 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
         />
-
         <button
           type="button"
           (click)="showPassword = !showPassword"
@@ -134,7 +122,6 @@
           {{ showPassword ? 'Hide' : 'Show' }}
         </button>
       </div>
-
       @if (passwordInput.invalid && passwordInput.touched) {
         <p class="text-xs text-red-500">
           @if (passwordInput.errors?.['required']) {
@@ -146,7 +133,6 @@
           }
         </p>
       }
-
       <!-- Confirm Password -->
       <div class="relative">
         <input
@@ -157,7 +143,6 @@
           required
           class="h-[42px] w-full rounded-full bg-[#f3f3f3] px-4 pr-16 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
         />
-
         <button
           type="button"
           (click)="showConfirmPassword = !showConfirmPassword"
@@ -166,14 +151,12 @@
           {{ showConfirmPassword ? 'Hide' : 'Show' }}
         </button>
       </div>
-
       <!-- Error Message -->
       @if (errorMessage) {
         <p class="text-center text-sm text-red-500">
           {{ errorMessage }}
         </p>
       }
-
       <!-- Terms -->
       <div class="flex items-start gap-2 text-[11px] text-gray-600">
         <input type="checkbox" name="terms" required ngModel class="mt-0.5" />
@@ -184,7 +167,6 @@
           </a>
         </label>
       </div>
-
       <!-- Register Button -->
       <button
         type="submit"
@@ -193,13 +175,10 @@
       >
         CREATE ACCOUNT
       </button>
-
     </form>
-
     <!-- Login Link -->
     <p class="mt-6 text-center text-[12px] text-gray-500">
       Already have an account?
-
       <a
         routerLink="/login"
         [queryParams]="loginQueryParams"
@@ -208,6 +187,5 @@
         Login
       </a>
     </p>
-
   </div>
 </section>

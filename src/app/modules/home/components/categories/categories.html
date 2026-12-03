@@ -1,7 +1,5 @@
-
 <section id="categories" class="w-full bg-[#f9fafb] py-16">
   <div class="mx-auto max-w-7xl px-6">
-
     <!-- Section Heading -->
     <div class="mb-10 text-left">
       <h2 class="text-[27px] font-bold leading-tight text-gray-900 sm:text-[32px]">
@@ -9,14 +7,12 @@
         Categories
       </h2>
     </div>
-
     <!-- Loading -->
     @if (isLoading) {
       <p class="py-8 text-center text-sm text-gray-500">
         Loading categories...
       </p>
     }
-
     <!-- Error -->
     @else if (errorMessage) {
       <p class="py-8 text-center text-sm text-red-500">
@@ -26,21 +22,16 @@
     <!-- Category Cards -->
     @else if (categories.length > 0) {
       <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-
         @for (category of categories; track category.id) {
           <div class="rounded-xl bg-white p-6 shadow-[0_2px_8px_rgb(0_0_0_/_5%)] transition-all duration-200 hover:-translate-y-[5px] hover:shadow-[0_6px_16px_rgb(0_0_0_/_10%)]">
-
             <h3 class="text-[19px] font-bold text-gray-800">
               {{ category.name }}
             </h3>
-
             <p class="mt-2 text-sm leading-relaxed text-gray-500">
               {{ category.description }}
             </p>
-
           </div>
         }
-
       </div>
     }
     <!-- Empty State -->
