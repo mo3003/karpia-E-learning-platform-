@@ -9,7 +9,7 @@ import { ApiResponse } from '../model/api-respone.model';
   providedIn: 'root'
 })
 export class CategoryService {
-  private readonly apiUrl = 'api/v1/categories';
+  private readonly apiUrl = '/api/v1/categories';
   constructor(private http: HttpClient) {}
   getCategories(): Observable<Category[]> {
     return this.http

@@ -28,9 +28,14 @@ export interface StudentRegisterResponse {
   phoneNumber: string;
   gender: string | null;
 }
-  
+
 export interface LoginPayload {
-  token?: string;
+  token?: string | {
+    accessToken?: string;
+    refreshToken?: string;
+    tokenType?: string;
+    expiresIn?: number;
+  };
   accessToken?: string;
   jwt?: string;
   user?: User;
@@ -113,15 +118,23 @@ export class AuthService {
           email: userData.email || fallbackEmail,
           avatar: userData.avatar,
         };
-        const token = payload.token ?? payload.accessToken ?? payload.jwt;
+        const token =
+          (typeof payload.token === 'string'
+            ? payload.token
+            : payload.token?.accessToken) ??
+          payload.accessToken ??
+          payload.jwt;
 
         if (!token) {
           localStorage.removeItem('kapiaToken');
           localStorage.removeItem('kapiaUser');
+          localStorage.removeItem('auth_token');
           this.currentUserSubject.next(null);
           throw new Error('Login response did not include an authentication token.');
         }
 
+        // Keep the application's canonical key clean of old test or legacy values.
+        localStorage.removeItem('auth_token');
         localStorage.setItem('kapiaToken', token);
         localStorage.setItem('kapiaUser', JSON.stringify(user));
         this.currentUserSubject.next(user);
@@ -131,6 +144,7 @@ export class AuthService {
   logout(): void {
     localStorage.removeItem('kapiaToken');
     localStorage.removeItem('kapiaUser');
+    localStorage.removeItem('auth_token');
     this.currentUserSubject.next(null);
   }
 }
