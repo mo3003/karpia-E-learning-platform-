@@ -1,97 +1,191 @@
-<section class="flex min-h-[600px] w-full items-center justify-center bg-[#f5f5f5] px-5 py-16">
-    <div class="relative w-full max-w-[430px] rounded-lg bg-white px-6 pb-8 pt-12 shadow-[0_2px_12px_rgb(0_0_0_/_5%)] sm:px-9">
-        <!-- Logo -->
-        <div class="absolute left-1/2 top-[-30px] -translate-x-1/2">
-        <img
-            src="/img/logo.png"
-            alt="KAPIA Logo"
-            class="h-[75px] w-[75px] object-contain"
-        />
-        </div>
-        <!-- Heading -->
-        <h2 class="mb-6 text-center text-2xl font-bold text-[#241b3b]">
-        Create Account
-        </h2>
-        <p class="mb-6 text-center text-sm text-gray-500">
-        Join KAPIA and start your learning journey.
-        </p>
-        <!-- Register Form -->
-        <form (ngSubmit) ="onRegister()">
-        <!-- Full Name -->
-            <div class="mb-4">
-                <input
-                    type="text"
-                    placeholder="Enter Your Full Name"
-                    required
-                    class="h-[42px] w-full rounded-full bg-[#f3f3f3] px-4 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
-                />
-            </div>
-        <!-- Email -->
-            <div class="mb-4">
-                <input
-                    type="email"
-                    placeholder="Enter Your Email"
-                    required
-                    class="h-[42px] w-full rounded-full bg-[#f3f3f3] px-4 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
-                />
-            </div>
-            <!-- Password -->
-            <div class="relative mb-4">
-                <input
-                    [type]="showPassword ? 'text' : 'password'"
-                    placeholder="Create Password"
-                    required
-                    class="h-[42px] w-full rounded-full bg-[#f3f3f3] px-4 pr-16 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
-                />
-                <button
-                    type="button"
-                    (click)="showPassword = !showPassword"
-                    class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#49358c]"
-                >
-                    {{ showPassword ? 'Hide' : 'Show' }}
-                </button>
-            </div>
-            <!-- Confirm Password -->
-            <div class="relative mb-5">
-            <input
-                [type]="showConfirmPassword ? 'text' : 'password'"
-                placeholder="Confirm Password"
-                required
-                class="h-[42px] w-full rounded-full bg-[#f3f3f3] px-4 pr-16 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
-            />
-            <button
-                type="button"
-                (click)="showConfirmPassword = !showConfirmPassword"
-                class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#49358c]"
-            >
-                {{ showConfirmPassword ? 'Hide' : 'Show' }}
-            </button>
-            </div>
-            <!-- Terms -->
-            <div class="mb-5 flex items-start gap-2 text-[11px] text-gray-600">
-                <input type="checkbox" required class="mt-0.5" />
-                <label>
-                I agree to the
-                <a href="#" class="font-semibold text-[#49358c]">Terms and Conditions</a>
-                </label>
-            </div>
-        <!-- Register Button -->
-            <button
-                type="submit"
-                class="h-[42px] w-full rounded-full bg-[#49358c] text-[13px] font-semibold text-white transition-colors hover:bg-[#35236f]"
-            >
-            CREATE ACCOUNT
-            </button>
-        </form>
-        <!-- Login Link -->
-        <p class="mt-6 text-center text-[12px] text-gray-500">
-            Already have an account?
-            <a
-                routerLink="/login"
-                class="font-semibold text-[#49358c] hover:underline"
-            >
-                Login
-            </a>
-        </p>
+<section class="flex min-h-screen w-full items-center justify-center bg-[#f5f5f5] px-5 py-16">
+  <div class="relative my-8 w-full max-w-[460px] rounded-lg bg-white px-6 pb-8 pt-12 shadow-md sm:px-9">
+    <!-- Logo -->
+    <div class="absolute left-1/2 top-[-30px] -translate-x-1/2">
+      <img
+        src="/img/logo.png"
+        alt="KAPIA Logo"
+        class="h-[75px] w-[75px] object-contain"
+      />
     </div>
+    <!-- Heading -->
+    <h2 class="mb-3 text-center text-2xl font-bold text-[#241b3b]">
+      Create Account
+    </h2>
+    <p class="mb-6 text-center text-sm text-gray-500">
+      Join KAPIA and start your learning journey.
+    </p>
+    <form (ngSubmit)="onRegister()" #registerForm="ngForm" class="space-y-4" autocomplete="off">
+      <!-- Username -->
+      <input
+        type="text"
+        name="username"
+        [(ngModel)]="username"
+        placeholder="Enter Username"
+        required
+        minlength="2"
+        maxlength="100"
+        class="h-[42px] w-full rounded-full bg-[#f3f3f3] px-4 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
+      />
+      <!-- First Name and Last Name -->
+      <div class="grid grid-cols-2 gap-3">
+        <input
+          type="text"
+          name="firstName"
+          [(ngModel)]="firstName"
+          placeholder="First Name"
+          required
+          minlength="2"
+          maxlength="100"
+          class="h-[42px] min-w-0 w-full rounded-full bg-[#f3f3f3] px-4 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
+        />
+        <input
+          type="text"
+          name="lastName"
+          [(ngModel)]="lastName"
+          placeholder="Last Name"
+          required
+          minlength="2"
+          maxlength="100"
+          class="h-[42px] min-w-0 w-full rounded-full bg-[#f3f3f3] px-4 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
+        />
+      </div>
+     <!-- Email -->
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="Enter Your Email"
+        required
+        email
+        maxlength="150"
+        pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+        #emailInput="ngModel"
+        class="h-[42px] w-full rounded-full bg-[#f3f3f3] px-4 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
+      />
+      @if (emailInput.invalid && emailInput.touched) {
+        <p class="text-xs text-red-500">
+          @if (emailInput.errors?.['required']) {
+            Email is required.
+          } @else {
+            Please enter a valid email address (example@gmail.com).
+          }
+        </p>
+      }
+     <!-- Phone Number -->
+      <input
+        type="tel"
+        name="phoneNumber"
+        [(ngModel)]="phoneNumber"
+        placeholder="Enter Phone Number"
+        required
+        minlength="8"
+        maxlength="15"
+        pattern="[0-9]{8,15}"
+        inputmode="numeric"
+        (input)="phoneNumber = phoneNumber.replace(/[^0-9]/g, '')"
+        #phoneInput="ngModel"
+        class="h-[42px] w-full rounded-full bg-[#f3f3f3] px-4 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
+      />
+      @if (phoneInput.invalid && phoneInput.touched) {
+        <p class="text-xs text-red-500">
+          Please enter a valid phone number.
+        </p>
+      }
+      <!-- Gender -->
+      <select
+        name="gender"
+        [(ngModel)]="gender"
+        class="h-[42px] w-full rounded-full bg-[#f3f3f3] px-4 text-[13px] text-gray-600 outline-none focus:ring-1 focus:ring-[#67449a]"
+      >
+        <option [ngValue]="null">Select Gender (Optional)</option>
+        <option value="MALE">Male</option>
+        <option value="FEMALE">Female</option>
+      </select>
+      <!-- Password -->
+      <div class="relative">
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Create Password"
+          required
+          minlength="8"
+          #passwordInput="ngModel"
+          class="h-[42px] w-full rounded-full bg-[#f3f3f3] px-4 pr-16 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
+        />
+        <button
+          type="button"
+          (click)="showPassword = !showPassword"
+          class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#49358c]"
+        >
+          {{ showPassword ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+      @if (passwordInput.invalid && passwordInput.touched) {
+        <p class="text-xs text-red-500">
+          @if (passwordInput.errors?.['required']) {
+            Password is required.
+          } @else if (passwordInput.errors?.['minlength']) {
+            Password must contain at least 8 characters.
+          } @else if (passwordInput.errors?.['maxlength']) {
+            Password cannot exceed 100 characters.
+          }
+        </p>
+      }
+      <!-- Confirm Password -->
+      <div class="relative">
+        <input
+          [type]="showConfirmPassword ? 'text' : 'password'"
+          name="confirmPassword"
+          [(ngModel)]="confirmPassword"
+          placeholder="Confirm Password"
+          required
+          class="h-[42px] w-full rounded-full bg-[#f3f3f3] px-4 pr-16 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
+        />
+        <button
+          type="button"
+          (click)="showConfirmPassword = !showConfirmPassword"
+          class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#49358c]"
+        >
+          {{ showConfirmPassword ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+      <!-- Error Message -->
+      @if (errorMessage) {
+        <p class="text-center text-sm text-red-500">
+          {{ errorMessage }}
+        </p>
+      }
+      <!-- Terms -->
+      <div class="flex items-start gap-2 text-[11px] text-gray-600">
+        <input type="checkbox" name="terms" required ngModel class="mt-0.5" />
+        <label>
+          I agree to the
+          <a href="#" (click)="$event.preventDefault()" class="font-semibold text-[#49358c]">
+            Terms and Conditions
+          </a>
+        </label>
+      </div>
+      <!-- Register Button -->
+      <button
+        type="submit"
+        [disabled]="registerForm.invalid"
+        class="h-[42px] w-full rounded-full bg-[#49358c] text-[13px] font-semibold text-white transition hover:bg-[#35236f] disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        CREATE ACCOUNT
+      </button>
+    </form>
+    <!-- Login Link -->
+    <p class="mt-6 text-center text-[12px] text-gray-500">
+      Already have an account?
+      <a
+        routerLink="/login"
+        [queryParams]="loginQueryParams"
+        class="font-semibold text-[#49358c] hover:underline"
+      >
+        Login
+      </a>
+    </p>
+  </div>
 </section>

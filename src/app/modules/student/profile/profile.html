@@ -1,0 +1,64 @@
+<div class="min-h-screen bg-gray-50 px-6 py-10">
+  <div class="mx-auto max-w-4xl">
+    <h1 class="mb-8 text-3xl font-bold text-purple-900">
+      My Profile
+    </h1>
+    <div class="rounded-2xl bg-white p-8 shadow-sm">
+      <!-- Profile Header -->
+      <div class="mb-8 flex flex-col items-center border-b border-gray-100 pb-8">
+        <div class="flex h-28 w-28 items-center justify-center rounded-full border-4 border-purple-100 bg-purple-100 text-4xl font-bold text-purple-800" aria-label="Student profile">
+          {{ student.name.charAt(0).toUpperCase() }}
+        </div>
+        <h2 class="mt-4 text-xl font-bold text-gray-900">
+          {{ student.name }}
+        </h2>
+        <p class="text-sm text-purple-700">
+          {{ student.role }}
+        </p>
+      </div>
+      <!-- Personal Information -->
+      <h3 class="mb-6 text-lg font-bold text-gray-900">
+        Personal Information
+      </h3>
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div>
+          <p class="text-sm text-gray-500">Full Name</p>
+          <p class="mt-2 font-semibold text-gray-800">
+            {{ student.name }}
+          </p>
+        </div>
+        <div>
+          <p class="text-sm text-gray-500">Email Address</p>
+          <p class="mt-2 font-semibold text-gray-800">
+            {{ student.email }}
+          </p>
+        </div>
+        <div>
+          <p class="text-sm text-gray-500">Phone Number</p>
+          <p class="mt-2 font-semibold text-gray-800">
+            {{ student.phone }}
+          </p>
+        </div>
+        <div>
+          <p class="text-sm text-gray-500">Address</p>
+          <p class="mt-2 font-semibold text-gray-800">
+            {{ student.address }}
+          </p>
+        </div>
+      </div>
+      <button
+        type="button"
+        class="mt-8 rounded-lg bg-purple-700 px-6 py-3 text-sm font-semibold text-white hover:bg-purple-800"
+      >
+        Edit Profile
+      </button>
+      <button
+        type="button"
+        (click)="logout()"
+        class="mt-8 rounded-lg bg-purple-700 px-6 py-3 text-sm font-semibold text-white hover:bg-purple-800"
+      >
+        Log Out
+      </button>
+    </div>
+  </div>
+</div>

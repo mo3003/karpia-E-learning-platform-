@@ -7,48 +7,74 @@
         Categories
       </h2>
     </div>
+
+    <!-- Backend's first course is the page's example course. -->
+    @if (isLoadingCourse) {
+      <p class="mb-8 text-sm text-gray-500">Loading an example course...</p>
+    } @else if (courseError) {
+      <p class="mb-8 text-sm text-red-500">{{ courseError }}</p>
+    } @else if (featuredCourse) {
+      <article class="mb-10 grid overflow-hidden rounded-xl bg-white shadow-sm md:grid-cols-2">
+        <img
+          [src]="getCourseImage(featuredCourse)"
+          [alt]="featuredCourse.title"
+          (error)="onCourseImageError($event)"
+          class="h-56 w-full object-cover md:h-full"
+        />
+        <div class="flex flex-col justify-center p-6 md:p-8">
+          <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-orange-500">
+            Start learning
+          </p>
+          <h3 class="text-xl font-bold text-gray-900">{{ featuredCourse.title }}</h3>
+          @if (featuredCourse.description) {
+            <p class="mt-3 line-clamp-3 text-sm leading-6 text-gray-600">
+              {{ featuredCourse.description }}
+            </p>
+          }
+          <a
+            [routerLink]="['/courses', featuredCourse.id]"
+            class="mt-5 inline-flex w-fit rounded-lg bg-purple-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-500"
+          >
+            View course
+          </a>
+        </div>
+      </article>
+    } @else {
+      <p class="mb-8 text-sm text-gray-500">No courses are available yet.</p>
+    }
+
+    <!-- Loading -->
+    @if (isLoading) {
+      <p class="py-8 text-center text-sm text-gray-500">
+        Loading categories...
+      </p>
+    }
+    <!-- Error -->
+    @else if (errorMessage) {
+      <p class="py-8 text-center text-sm text-red-500">
+        {{ errorMessage }}
+      </p>
+    }
     <!-- Category Cards -->
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      <!-- Development -->
-      <div class="rounded-xl bg-white p-6 shadow-[0_2px_8px_rgb(0_0_0_/_5%)] transition-all duration-200 hover:-translate-y-[5px] hover:shadow-[0_6px_16px_rgb(0_0_0_/_10%)]">
-        <div class="mb-4 text-[32px]"></div>
-        <h3 class="text-[19px] font-bold text-gray-800">
-          Development
-        </h3>
-        <p class="mt-2 text-sm leading-relaxed text-gray-500">
-          Learn programming and coding skills.
-        </p>
+    @else if (categories.length > 0) {
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        @for (category of categories; track category.id) {
+          <div class="rounded-xl bg-white p-6 shadow-[0_2px_8px_rgb(0_0_0_/_5%)] transition-all duration-200 hover:-translate-y-[5px] hover:shadow-[0_6px_16px_rgb(0_0_0_/_10%)]">
+            <h3 class="text-[19px] font-bold text-gray-800">
+              {{ category.name }}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-500">
+              {{ category.description }}
+            </p>
+          </div>
+        }
       </div>
-      <!-- Design -->
-      <div class="rounded-xl bg-white p-6 shadow-[0_2px_8px_rgb(0_0_0_/_5%)] transition-all duration-200 hover:-translate-y-[5px] hover:shadow-[0_6px_16px_rgb(0_0_0_/_10%)]">
-        <div class="mb-4 text-[32px]"></div>
-        <h3 class="text-[19px] font-bold text-gray-800">
-          Design
-        </h3>
-        <p class="mt-2 text-sm leading-relaxed text-gray-500">
-          Explore graphic and UI/UX design.
-        </p>
-      </div>
-      <!-- Business -->
-      <div class="rounded-xl bg-white p-6 shadow-[0_2px_8px_rgb(0_0_0_/_5%)] transition-all duration-200 hover:-translate-y-[5px] hover:shadow-[0_6px_16px_rgb(0_0_0_/_10%)]">
-        <div class="mb-4 text-[32px]"></div>
-        <h3 class="text-[19px] font-bold text-gray-800">
-          Business
-        </h3>
-        <p class="mt-2 text-sm leading-relaxed text-gray-500">
-          Develop business and management skills.
-        </p>
-      </div>
-      <!-- Marketing -->
-      <div class="rounded-xl bg-white p-6 shadow-[0_2px_8px_rgb(0_0_0_/_5%)] transition-all duration-200 hover:-translate-y-[5px] hover:shadow-[0_6px_16px_rgb(0_0_0_/_10%)]">
-        <div class="mb-4 text-[32px]"></div>
-        <h3 class="text-[19px] font-bold text-gray-800">
-          Marketing
-        </h3>
-        <p class="mt-2 text-sm leading-relaxed text-gray-500">
-          Discover digital marketing strategies.
-        </p>
-      </div>
-    </div>
+    }
+    <!-- Empty State -->
+    @else {
+      <p class="py-8 text-center text-sm text-gray-500">
+        No categories available yet.
+      </p>
+    }
   </div>
 </section>

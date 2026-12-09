@@ -1,25 +1,25 @@
-<header class="relative z-20 w-full font-sans">
-  <!-- Contact Bar -->
-  <div class="h-10 bg-[#67449a] text-white">
-    <div class="mx-auto flex h-full max-w-7xl items-center justify-end gap-3 px-6 text-sm">
-      <a href="mailto:admin@gmail.com" class="flex items-center gap-2">
-        <svg class="h-4 w-4 text-[#FF922E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M3 6h18v12H3z" />
-          <path d="m3 7 9 7 9-7" />
-        </svg>
-        admin@gmail.com
-      </a>
-      <span class="text-white/50">|</span>
-      <a href="tel:+85510229105" class="flex items-center gap-2">
-        <span class="text-[#FF922E]">●</span>
-        +855 10 229 105
-      </a>
-    </div>
+<!-- Contact Bar -->
+<div class="w-full bg-[#67449a] text-white">
+  <div class="mx-auto flex min-h-10 max-w-7xl flex-wrap items-center justify-end gap-x-3 gap-y-1 px-4 py-2 text-xs sm:px-6 sm:text-sm">
+    <a href="mailto:admin@gmail.com" class="flex items-center gap-2">
+      <svg class="h-4 w-4 shrink-0 text-[#FF922E]" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 6h18v12H3z" />
+        <path d="m3 7 9 7 9-7" />
+      </svg>
+      <span>admin@gmail.com</span>
+    </a>
+    <span class="hidden text-white/50 sm:inline">|</span>
+    <a href="tel:+85510229105" class="flex items-center gap-2">
+      <span class="text-[#FF922E]">●</span>
+      <span>+855 10 229 105</span>
+    </a>
   </div>
-  <!-- Main Navigation -->
-  <nav class="h-[70px] bg-white shadow-sm">
-    <div class="mx-auto flex h-full max-w-7xl items-center justify-between px-6">
-      <!-- Logo -->
+</div>
+<!-- Sticky Main Navigation -->
+<header class="sticky top-0 z-50 w-full bg-white font-sans shadow-md">
+  <nav class="relative mx-auto flex h-[65px] max-w-7xl items-center justify-between px-4 sm:h-[70px] sm:px-6 lg:px-8">
+    <!-- Logo -->
       <a href="/" class="flex shrink-0 items-center">
         <img
           src="/img/logo.png"
@@ -27,38 +27,163 @@
           class="h-30 w-32 object-contain"
         />
       </a>
-      <!-- Navigation Links -->
-      <div class="hidden items-center gap-8 md:flex">
-        <a href="/" class="text-base font-semibold text-orange-600 hover:text-orange-600">
-          Home
-        </a>
-        <a href="#courses" class="text-base font-semibold text-gray-800 hover:text-orange-600">
-          Courses
-        </a>
-        <a href="#about" class="text-base font-semibold text-gray-800 hover:text-orange-600">
-          About Us
-        </a>
-        <a href="#contact" class="text-base font-semibold text-gray-800 hover:text-orange-600">
-          Contact Us
-        </a>
-      </div>
-      <!-- Login -->
-      <a
-        href="/login"
-        class="flex items-center gap-2 text-base font-semibold text-gray-800 hover:text-orange-600"
-      >
-        <svg
-          class="h-5 w-5"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-        >
-          <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" />
-        </svg>
-        Login
+    <!-- Desktop Navigation Links -->
+    <div class="hidden items-center gap-3 md:flex md:gap-5 lg:gap-8">
+      <a routerLink="/"
+        routerLinkActive="text-orange-600"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="text-base font-semibold text-gray-800 transition hover:text-orange-600">
+        Home
+      </a>
+      <a routerLink="/courses"
+        routerLinkActive="text-orange-600"
+        class="text-base font-semibold text-gray-800 transition hover:text-orange-600">
+        Courses
+      </a>
+      <a routerLink="/about"
+        routerLinkActive="text-orange-600"
+        class="text-base font-semibold text-gray-800 transition hover:text-orange-600">
+        About Us
+      </a>
+      <a routerLink="/contact"
+        routerLinkActive="text-orange-600"
+        class="text-base font-semibold text-gray-800 transition hover:text-orange-600">
+        Contact Us
       </a>
     </div>
+    <!-- Desktop Profile / Login -->
+    <div class="hidden items-center gap-5 md:flex">
+      @if (user$ | async; as user) {
+        <div class="profile-menu-container relative flex items-center gap-5">
+          <button
+            type="button"
+            (click)="profileMenuOpen = !profileMenuOpen"
+            [attr.aria-expanded]="profileMenuOpen"
+            aria-haspopup="true"
+            class="flex items-center gap-2 text-base font-semibold text-gray-800 hover:text-orange-600"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" />
+            </svg>
+            Profile
+          </button>
+          @if (profileMenuOpen) {
+            <div class="absolute right-0 top-full z-50 mt-3 w-44 overflow-hidden rounded-xl border border-purple-200 bg-white text-center shadow-lg">
+              <a routerLink="/student/profile"
+                (click)="profileMenuOpen = false"
+                class="flex flex-col items-center px-4 py-3 hover:bg-purple-50">
+                @if (user.avatar) {
+                  <img [src]="user.avatar" [alt]="user.name"
+                    class="mb-2 h-10 w-10 rounded-full object-cover" />
+                } @else {
+                  <span class="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-purple-100 text-lg font-semibold text-purple-800">
+                    {{ user.name.charAt(0).toUpperCase() }}
+                  </span>
+                }
+                <span class="text-sm font-semibold text-gray-800">
+                  {{ user.name }}
+                </span>
+              </a>
+              <a routerLink="/student/profile"
+                (click)="profileMenuOpen = false"
+                class="block border-t border-gray-100 px-4 py-3 text-xs text-gray-600 hover:bg-purple-50 hover:text-purple-800">
+                My Certificate
+              </a>
+            </div>
+          }
+          <button type="button"
+            (click)="profileMenuOpen = false; logout()"
+            class="text-base font-semibold text-gray-800 hover:text-orange-600">
+            Logout
+          </button>
+        </div>
+      } @else {
+        <a routerLink="/login"
+          class="flex items-center gap-2 text-base font-semibold text-gray-800 hover:text-orange-600">
+          <svg class="h-5 w-5" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" />
+          </svg>
+          Login
+        </a>
+      }
+    </div>
+    <!-- Mobile / Tablet Menu Button -->
+    <button
+      type="button"
+      (click)="mobileMenuOpen = !mobileMenuOpen"
+      [attr.aria-expanded]="mobileMenuOpen"
+      aria-label="Toggle navigation menu"
+      class="flex items-center justify-center rounded-lg p-2 text-gray-800 transition hover:bg-purple-50 md:hidden"
+    >
+      @if (!mobileMenuOpen) {
+        <svg class="h-7 w-7" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      } @else {
+        <svg class="h-7 w-7" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      }
+    </button>
   </nav>
-
+  <!-- Mobile / Tablet Dropdown Menu -->
+  @if (mobileMenuOpen) {
+    <div class="absolute left-0 top-full z-40 w-full border-t border-gray-100 bg-white shadow-lg md:hidden">
+      <div class="flex flex-col gap-1 px-5 py-4 sm:px-8">
+        <a routerLink="/"
+          routerLinkActive="bg-purple-50 text-orange-600"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="mobileMenuOpen = false"
+          class="rounded-lg px-4 py-3 font-semibold text-gray-800 hover:bg-purple-50 hover:text-orange-600">
+          Home
+        </a>
+        <a routerLink="/courses"
+          routerLinkActive="bg-purple-50 text-orange-600"
+          (click)="mobileMenuOpen = false"
+          class="rounded-lg px-4 py-3 font-semibold text-gray-800 hover:bg-purple-50 hover:text-orange-600">
+          Courses
+        </a>
+        <a routerLink="/about"
+          routerLinkActive="bg-purple-50 text-orange-600"
+          (click)="mobileMenuOpen = false"
+          class="rounded-lg px-4 py-3 font-semibold text-gray-800 hover:bg-purple-50 hover:text-orange-600">
+          About Us
+        </a>
+        <a routerLink="/contact"
+          routerLinkActive="bg-purple-50 text-orange-600"
+          (click)="mobileMenuOpen = false"
+          class="rounded-lg px-4 py-3 font-semibold text-gray-800 hover:bg-purple-50 hover:text-orange-600">
+          Contact Us
+        </a>
+        <div class="my-2 border-t border-gray-100"></div>
+        @if (user$ | async; as user) {
+          <a routerLink="/student/profile"
+            (click)="mobileMenuOpen = false"
+            class="rounded-lg px-4 py-3 font-semibold text-gray-800 hover:bg-purple-50">
+            Profile – {{ user.name }}
+          </a>
+          <a routerLink="/student/profile"
+            (click)="mobileMenuOpen = false"
+            class="rounded-lg px-4 py-3 text-sm text-gray-600 hover:bg-purple-50">
+            My Certificate
+          </a>
+          <button type="button"
+            (click)="mobileMenuOpen = false; logout()"
+            class="rounded-lg px-4 py-3 text-left font-semibold text-gray-800 hover:bg-purple-50 hover:text-orange-600">
+            Logout
+          </button>
+        } @else {
+          <a routerLink="/login"
+            (click)="mobileMenuOpen = false"
+            class="rounded-lg px-4 py-3 font-semibold text-gray-800 hover:bg-purple-50 hover:text-orange-600">
+            Login
+          </a>
+        }
+      </div>
+    </div>
+  }
 </header>

@@ -1,0 +1,80 @@
+<div class="min-h-screen bg-gray-50 px-6 py-10">
+  <div class="mx-auto max-w-7xl">
+    <!-- Welcome -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-purple-900">
+        Welcome back, {{ studentName }}!
+      </h1>
+      <p class="mt-2 text-gray-500">
+        Continue learning and achieve your goals.
+      </p>
+    </div>
+    <!-- Statistics -->
+    <div class="mb-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="rounded-xl bg-white p-6 shadow-sm">
+        <p class="text-sm text-gray-500">Enrolled Courses</p>
+        <h2 class="mt-2 text-3xl font-bold text-purple-700">
+          {{ enrolledCourses.length }}
+        </h2>
+      </div>
+      <div class="rounded-xl bg-white p-6 shadow-sm">
+        <p class="text-sm text-gray-500">Completed Courses</p>
+        <h2 class="mt-2 text-3xl font-bold text-orange-500">
+          {{ completedCourses }}
+        </h2>
+      </div>
+      <div class="rounded-xl bg-white p-6 shadow-sm">
+        <p class="text-sm text-gray-500">Learning Status</p>
+        <h2 class="mt-2 text-3xl font-bold text-green-600">
+          Active
+        </h2>
+      </div>
+    </div>
+    <!-- My Courses -->
+    <div class="mb-6 flex items-center justify-between">
+      <h2 class="text-2xl font-bold text-gray-900">
+        My Courses
+      </h2>
+      <a
+        routerLink="/courses"
+        class="text-sm font-semibold text-purple-700 hover:text-orange-500"
+      >
+        Browse Courses →
+      </a>
+    </div>
+    <!-- Course Cards -->
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      @for (course of enrolledCourses; track course.id) {
+        <article class="overflow-hidden rounded-xl bg-white shadow-sm">
+          <img
+            [src]="course.image"
+            [alt]="course.title"
+            class="h-44 w-full object-cover"
+          />
+          <div class="p-5">
+            <h3 class="mb-4 font-bold text-gray-900">
+              {{ course.title }}
+            </h3>
+            <div class="mb-2 flex justify-between text-sm">
+              <span class="text-gray-500">Progress</span>
+              <span class="font-semibold text-purple-700">
+                {{ course.progress }}%
+              </span>
+            </div>
+            <div class="h-2 overflow-hidden rounded-full bg-gray-200">
+              <div
+                class="h-full rounded-full bg-purple-600"
+                [style.width.%]="course.progress"
+              ></div>
+            </div>
+            <button
+              class="mt-5 w-full rounded-lg bg-purple-700 py-2 text-sm font-semibold text-white hover:bg-purple-800"
+            >
+              Continue Learning
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</div>
