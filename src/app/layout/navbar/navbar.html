@@ -54,7 +54,7 @@
     <!-- Desktop Profile / Login -->
     <div class="hidden items-center gap-5 md:flex">
       @if (user$ | async; as user) {
-        <div class="relative flex items-center gap-5">
+        <div class="profile-menu-container relative flex items-center gap-5">
           <button
             type="button"
             (click)="profileMenuOpen = !profileMenuOpen"

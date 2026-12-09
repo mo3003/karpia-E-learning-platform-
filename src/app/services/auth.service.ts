@@ -29,7 +29,7 @@ export interface StudentRegisterResponse {
   gender: string | null;
 }
   
-export interface LoginResponse {
+export interface LoginPayload {
   token?: string;
   accessToken?: string;
   jwt?: string;
@@ -44,6 +44,10 @@ export interface LoginResponse {
   email?: string;
   avatar?: string;
 }
+
+export interface LoginResponse extends LoginPayload {
+  data?: LoginPayload;
+}
 @Injectable({
   providedIn: 'root',
 })
@@ -56,6 +60,9 @@ export class AuthService {
   constructor(private http: HttpClient) {}
   get currentUser(): User | null {
     return this.currentUserSubject.value;
+  }
+  get isAuthenticated(): boolean {
+    return !!localStorage.getItem('kapiaToken');
   }
   private getSavedUser(): User | null {
     const savedUser = localStorage.getItem('kapiaUser');
@@ -92,7 +99,8 @@ export class AuthService {
   ): Observable<LoginResponse> {
     return request.pipe(
       tap((response) => {
-        const userData = { ...response, ...response.user };
+        const payload = response.data ?? response;
+        const userData = { ...payload, ...payload.user };
         const name =
           userData.name ||
           userData.username ||
@@ -105,11 +113,16 @@ export class AuthService {
           email: userData.email || fallbackEmail,
           avatar: userData.avatar,
         };
-        const token = response.token ?? response.accessToken ?? response.jwt;
+        const token = payload.token ?? payload.accessToken ?? payload.jwt;
 
-        if (token) {
-          localStorage.setItem('kapiaToken', token);
+        if (!token) {
+          localStorage.removeItem('kapiaToken');
+          localStorage.removeItem('kapiaUser');
+          this.currentUserSubject.next(null);
+          throw new Error('Login response did not include an authentication token.');
         }
+
+        localStorage.setItem('kapiaToken', token);
         localStorage.setItem('kapiaUser', JSON.stringify(user));
         this.currentUserSubject.next(user);
       })

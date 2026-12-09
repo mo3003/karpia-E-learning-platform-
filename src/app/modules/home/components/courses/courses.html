@@ -1,12 +1,13 @@
 <!-- Hero Section -->
-<section class="relative bg-[#351344] px-6 pb-38 pt-12 text-white">
+<section class="relative bg-[#351344] px-6 pb-36 pt-12 text-white">
   <div class="mx-auto max-w-7xl">
     <h1 class="text-3xl font-bold md:text-4xl">
       Course
     </h1>
   </div>
+
   <!-- Floating Search Panel -->
-  <div class="absolute -bottom-16 left-0 right-0 z-10 px-6">
+  <div class="absolute inset-x-0 -bottom-16 z-10 px-6">
     <div class="mx-auto grid max-w-6xl items-center gap-6 rounded-xl bg-[#8055A5] p-6 shadow-lg md:grid-cols-2 md:p-8">
       <div>
         <h2 class="mb-2 text-2xl font-bold">
@@ -17,34 +18,53 @@
           and achieve your learning goals.
         </p>
       </div>
+
       <div class="space-y-3">
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <input
             type="text"
             [(ngModel)]="searchTerm"
+            (ngModelChange)="onSearchChange()"
             placeholder="Search courses..."
+            aria-label="Search courses"
             class="min-w-0 rounded-md bg-white px-3 py-3 text-xs text-gray-800 outline-none focus:ring-2 focus:ring-orange-400"
           />
-          <select
-            [(ngModel)]="selectedCategory"
-            class="min-w-0 rounded-md bg-white px-3 py-3 text-xs text-gray-800 outline-none focus:ring-2 focus:ring-orange-400"
-          >
-            @for (category of categories; track category) {
-              <option [value]="category">{{ category }}</option>
-            }
-          </select>
+
+          <p-select
+          [options]="categories"
+          [ngModel]="selectedCategory"
+          (onChange)="onCategoryChange($event)"
+          optionLabel="name"
+          optionValue="id"
+          ariaLabel="Filter by category"
+          filterBy="name"
+          [loading]="isLoadingCategories"
+          appendTo="body"
+          styleClass="category-select w-full"
+          panelStyleClass="category-dropdown-panel"
+        />
         </div>
+
+        @if (categoryError) {
+          <p class="text-xs text-red-200">{{ categoryError }}</p>
+        }
+        @if (courseError) {
+          <p class="text-xs text-red-200">{{ courseError }}</p>
+        }
+
         <button
           type="button"
-          (click)="visibleCourses = 6"
-          class="w-full rounded-md bg-orange-500 py-3 text-xs font-semibold uppercase text-white transition hover:bg-orange-600"
+          (click)="searchNow()"
+          [disabled]="isLoadingCourses"
+          class="w-full rounded-md bg-orange-500 py-3 text-xs font-semibold uppercase text-white transition hover:bg-orange-600 disabled:opacity-60"
         >
-          Find Your Courses
+          {{ isLoadingCourses ? 'Loading Courses...' : 'Find Your Courses' }}
         </button>
       </div>
     </div>
   </div>
 </section>
+
 <!-- Course Cards Section -->
 <section class="bg-white px-6 pb-16 pt-28">
   <div class="mx-auto max-w-6xl">
@@ -53,82 +73,75 @@
         Explore Courses
       </h2>
       <span class="text-sm text-gray-500">
-        {{ filteredCourses.length }} Courses
+        {{ courses.length }} {{ courses.length === 1 ? 'Course' : 'Courses' }}
       </span>
     </div>
-    <div class="grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-      @for (course of displayedCourse; track course.id) {
-        <article
-          class="group min-w-0 cursor-pointer"
-          [routerLink]="['/courses', course.id]"
-        >
-          <!-- Course Image -->
-          <div class="mb-3 h-48 overflow-hidden rounded-xl bg-gray-100">
-            <img
-              [src]="course.image"
-              [alt]="course.title"
-              class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-            />
-          </div>
-          <!-- Rating and Price -->
-          <div class="mb-3 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="text-sm tracking-wide text-orange-400">
-                ★★★★★
+
+    @if (isLoadingCourses) {
+      <div class="py-16 text-center text-sm text-gray-500">
+        Loading courses...
+      </div>
+    } @else {
+      <div class="grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+        @for (course of displayedCourses; track course.id) {
+          <article
+            class="group flex min-w-0 cursor-pointer flex-col"
+            [routerLink]="['/courses', course.id]"
+          >
+            <div class="mb-3 h-48 overflow-hidden rounded-xl bg-gray-100">
+              <img
+                [src]="course.thumbnailUrl || '/img/course-1.png'"
+                [alt]="course.title"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+              />
+            </div>
+
+            <div class="mb-3 flex items-center justify-between gap-2">
+              <span class="rounded-full bg-purple-100 px-3 py-1 text-xs text-purple-700">
+                {{ getCategoryName(course.categoryId) }}
               </span>
               <span class="text-xs text-gray-500">
-                {{ course.rating }}
+                {{ course.status }}
               </span>
             </div>
-            <span class="text-sm font-semibold text-orange-500">
-              ${{ course.price }}
-            </span>
+
+            <h3 class="mb-2 line-clamp-2 text-base font-bold text-gray-900">
+              {{ course.title }}
+            </h3>
+
+            <p class="mb-3 line-clamp-2 text-xs leading-relaxed text-gray-500">
+              {{ course.description || 'Discover this course and develop your skills.' }}
+            </p>
+
+            <div class="mt-auto flex flex-wrap items-center gap-3 border-t border-gray-100 pt-3 text-xs text-gray-500">
+              <span>Language: {{ course.language }}</span>
+              <span>Level: {{ course.skillLevel }}</span>
+            </div>
+          </article>
+        } @empty {
+          <div class="col-span-full py-16 text-center">
+            <h3 class="text-lg font-semibold text-gray-700">
+              No courses found
+            </h3>
+            <p class="mt-2 text-sm text-gray-500">
+              Try another search term or category.
+            </p>
           </div>
-          <!-- Course Information -->
-          <h3 class="mb-2 line-clamp-2 text-base font-bold text-gray-900">
-            {{ course.title }}
-          </h3>
-          <p class="mb-3 text-xs leading-relaxed text-gray-500">
-            Learn {{ course.category }} with {{ course.instructor }}.
-            Develop practical knowledge through structured lessons.
-          </p>
-          <!-- Course Details -->
-          <div class="flex flex-wrap items-center gap-3 border-t border-gray-100 pt-3 text-xs text-gray-500">
-            <span class="flex items-center gap-1">
-              <span class="text-orange-500">◷</span>
-              {{ course.lessons }} Lessons
-            </span>
-            <span class="flex items-center gap-1">
-              <span class="text-orange-500">◷</span>
-              {{ course.duration }}
-            </span>
-            <span class="flex items-center gap-1">
-              <span class="text-orange-500">♙</span>
-              {{ course.students }} Students
-            </span>
-          </div>
-        </article>
-      } @empty {
-        <div class="col-span-full py-16 text-center">
-          <h3 class="text-lg font-semibold text-gray-700">
-            No courses found
-          </h3>
-          <p class="mt-2 text-sm text-gray-500">
-            Try another search term or category.
-          </p>
+        }
+      </div>
+
+      @if (displayedCourses.length < courses.length) {
+        <div class="mt-12 text-center">
+          <button
+            type="button"
+            (click)="loadMore()"
+            aria-label="Load more courses"
+            class="rounded-md bg-orange-500 px-10 py-3 text-sm font-semibold text-white transition hover:bg-orange-600"
+          >
+            Load More
+          </button>
         </div>
       }
-    </div>
-    <!-- Load More -->
-    @if (displayedCourse.length < filteredCourses.length) {
-      <div class="mt-12 text-center">
-        <button
-          (click)="loadMore()"
-          class="rounded-md bg-orange-500 px-10 py-3 text-sm font-semibold text-white transition hover:bg-orange-600"
-        >
-          Load More
-        </button>
-      </div>
     }
   </div>
 </section>

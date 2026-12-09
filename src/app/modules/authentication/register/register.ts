@@ -88,6 +88,6 @@ export class Register {
     const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
     return returnUrl?.startsWith('/') && !returnUrl.startsWith('//')
       ? returnUrl
-      : '/student/profile';
+      : '/home';
   }
 }

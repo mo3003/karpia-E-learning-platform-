@@ -1,11 +1,14 @@
 export interface Course {
   id: number;
+  categoryId: number;
+  createdByAdminId: number;
   title: string;
-  category: string;
-  description: string;
-  image: string;
-  price: number;
-  rating: number;
-  lessons: number;
-  duration: string;
+  slug: string;
+  description: string | null;
+  thumbnailUrl: string | null;
+  status: string;
+  language: string;
+  skillLevel: string;
+  createdAt: string;
+  updatedAt: string;
 }

@@ -41,7 +41,7 @@ export class Login {
       password: ['', [Validators.required, Validators.minLength(6)]],
       rememberMe: [false],
     });
-    if (this.authService.currentUser) {
+    if (this.authService.isAuthenticated) {
       this.router.navigateByUrl(this.getReturnUrl());
     }
   }
@@ -92,6 +92,6 @@ export class Login {
     const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
     return returnUrl?.startsWith('/') && !returnUrl.startsWith('//')
     ? returnUrl
-    : '/student/profile';
+    : '/home';
   }
 }

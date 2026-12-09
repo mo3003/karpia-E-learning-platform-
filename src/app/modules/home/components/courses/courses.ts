@@ -1,119 +1,164 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject, DestroyRef, ChangeDetectorRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { SelectModule, SelectChangeEvent } from 'primeng/select';
+import {
+  Subject,
+  Observable,
+  debounceTime,
+  switchMap,
+  finalize,
+  catchError,
+  EMPTY
+} from 'rxjs';
+import { Category } from '../../../../model/category.model';
+import { Course } from '../../../../model/course.model';
+import { CategoryService } from '../../../../services/category.service';
+import { CourseService } from '../../../../services/course.service';
 
 @Component({
-  imports: [FormsModule, RouterLink],
   selector: 'app-courses',
-  styleUrl: './courses.css',
+  imports: [FormsModule, RouterLink, SelectModule],
   templateUrl: './courses.html',
+  styleUrl: './courses.css',
 })
-export class Courses {
+export class Courses implements OnInit {
+  private readonly categoryService = inject(CategoryService);
+  private readonly courseService = inject(CourseService);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly cdr = inject(ChangeDetectorRef);
+  private readonly search$ = new Subject<void>();
+
+  private readonly allCategoryOption: Category = {
+    id: 0,
+    name: 'All Category',
+    description: '',
+    createdAt: '',
+    updatedAt: '',
+  };
+
+  private categoryMap = new Map<number, string>();
+
   searchTerm = '';
-  selectedCategory = 'All Categories';
+  selectedCategory = 0;
   visibleCourses = 6;
-  categories = [
-    'All Categories',
-    'Web Development',
-    'Programming',
-    'Cybersecurity',
-    'Database',
-    'UX / UI design',
-  ];
-  courses = [
-     {
-      id: 1,
-      title: 'Complete Web Development Bootcamp',
-      category: 'Web Development',
-      instructor: 'John Smith',
-      price: 49.99,
-      rating: 4.8,
-      duration: '12 weeks',
-      students: 1200,
-      lessons: 45,
-      image: '/img/course-1.png',
-    },
-    {
-      id: 2,
-      title: 'Introduction to Python Programming',
-      category: 'Programming',
-      instructor: 'David Lee',
-      price: 39.99,
-      rating: 4.7,
-      duration: '8 weeks',
-      students: 950,
-      lessons: 32,
-      image: '/img/course-2.png',
-    },
-    {
-      id: 3,
-      title: 'Cybersecurity Fundamentals',
-      category: 'Cybersecurity',
-      instructor: 'Sarah Johnson',
-      price: 59.99,
-      rating: 4.9,
-      duration: '10 weeks',
-      students: 1500,
-      lessons: 40,
-      image: '/img/course-3.png',
-    },
-    {
-      id: 4,
-      title: 'Mastering Database Management',
-      category: 'Database',
-      instructor: 'Michael Brown',
-      price: 44.99,
-      rating: 4.6,
-      duration: '6 weeks',
-      students: 800,
-      lessons: 28,
-      image: '/img/course-4.png',
-    },
-    {
-      id: 5,
-      title: 'UI/UX Design for Beginners',
-      category: 'UI/UX Design',
-      instructor: 'Emily Davis',
-      price: 34.99,
-      rating: 4.8,
-      duration: '7 weeks',
-      students: 1100,
-      lessons: 30,
-      image: '/img/course-5.png',
-    },
-    {
-      id: 6,
-      title: 'Advanced JavaScript',
-      category: 'Programming',
-      instructor: 'Robert Wilson',
-      price: 54.99,
-      rating: 4.9,
-      duration: '9 weeks',
-      students: 1300,
-      lessons: 38,
-      image: '/img/course-6.png',
-    },
-  ];
-  get filteredCourses(){
-    return this.courses.filter((course) => {
-      const matchesSearch = 
-        course.title.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-        course.instructor.toLowerCase().includes(this.searchTerm.toLowerCase());
-      const matchesCategory = 
-        this.selectedCategory === 'All' ||
-        course.category === this.selectedCategory;
-      return matchesSearch && matchesCategory;
-    });
+
+  categories: Category[] = [this.allCategoryOption];
+  courses: Course[] = [];
+
+  isLoadingCategories = false;
+  isLoadingCourses = false;
+  categoryError = '';
+  courseError = '';
+
+  get displayedCourses(): Course[] {
+    return this.courses.slice(0, this.visibleCourses);
   }
-  get displayedCourse(){
-    return this.filteredCourses.slice(0, this.visibleCourses);
+
+  ngOnInit(): void {
+    this.loadCategories();
+    this.listenToCourseSearch();
+    this.triggerSearch();
   }
-  loadMore(){
+
+  onSearchChange(): void {
+    this.triggerSearch();
+  }
+
+  onCategoryChange(event: SelectChangeEvent): void {
+    this.selectedCategory = event.value || 0;
+    this.triggerSearch();
+  }
+
+  searchNow(): void {
+    this.fetchCourses()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((response) => {
+        this.courses = response.data.content;
+        this.visibleCourses = 6;
+        this.cdr.markForCheck();
+      });
+  }
+
+  getCategoryName(categoryId: number): string {
+    if (categoryId === 0) {
+      return this.allCategoryOption.name;
+    }
+    return this.categoryMap.get(categoryId) ?? 'Uncategorized';
+  }
+
+  loadMore(): void {
     this.visibleCourses += 3;
   }
-  constructor() {
-  console.log('All courses:', this.courses);
-  console.log('Filtered courses:', this.filteredCourses);
-  console.log('Displayed courses:', this.displayedCourse);
-}
+
+  onCourseImageError(event: Event): void {
+    const image = event.target as HTMLImageElement;
+    image.onerror = null;
+    image.src = '/img/course-1.png';
+  }
+
+  private triggerSearch(): void {
+    this.search$.next();
+  }
+
+  private fetchCourses(): Observable<{ data: { content: Course[] } }> {
+    this.isLoadingCourses = true;
+    this.courseError = '';
+    this.cdr.markForCheck();
+
+    const categoryFilter = this.selectedCategory === 0 ? null : this.selectedCategory;
+
+    return this.courseService
+      .getCourses(0, 10, categoryFilter, this.searchTerm)
+      .pipe(
+        catchError(() => {
+          this.courseError = 'Unable to load courses.';
+          this.courses = [];
+          this.cdr.markForCheck();
+          return EMPTY;
+        }),
+        finalize(() => {
+          this.isLoadingCourses = false;
+          this.cdr.markForCheck();
+        })
+      );
+  }
+
+  private loadCategories(): void {
+    this.isLoadingCategories = true;
+    this.categoryError = '';
+
+    this.categoryService
+      .getCategories()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (categories) => {
+          const realCategories = categories.filter((c) => c.id !== 0);
+          this.categoryMap = new Map(realCategories.map((c) => [c.id, c.name]));
+          this.categories = [this.allCategoryOption, ...realCategories];
+          this.isLoadingCategories = false;
+          this.cdr.markForCheck();
+        },
+        error: () => {
+          this.categoryError = 'Unable to load categories.';
+          this.isLoadingCategories = false;
+          this.cdr.markForCheck();
+        },
+      });
+  }
+
+  private listenToCourseSearch(): void {
+    this.search$
+      .pipe(
+        debounceTime(400),
+        switchMap(() => this.fetchCourses()),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe((response) => {
+        this.courses = response.data.content;
+        this.visibleCourses = 6;
+        this.cdr.markForCheck();
+      });
+  }
 }

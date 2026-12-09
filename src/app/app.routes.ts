@@ -47,7 +47,10 @@ export const routes: Routes = [
   },
   {
     path: 'student/profile',
-    component: Profile
+    canActivate: [authGuard],
+    loadComponent: () => 
+      import('./modules/student/profile/profile')
+        .then(m => m.Profile)
   },
   {
     path: '**',
