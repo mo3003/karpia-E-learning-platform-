@@ -1,15 +1,17 @@
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-student-profile',
   standalone: true,
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './profile.html',
   styleUrl: './profile.css'
 })
 export class Profile {
+  isEditing = false;
   student = {
     name: 'Nichole Perkins',
     email: 'nichole@gmail.com',
@@ -17,6 +19,7 @@ export class Profile {
     address: 'Phnom Penh, Cambodia',
     role: 'Student'
   };
+  draftStudent = { ...this.student };
 
   constructor(private authService: AuthService, private router: Router) {
     const user = this.authService.currentUser;
@@ -27,6 +30,20 @@ export class Profile {
         email: user.email || this.student.email,
       };
     }
+  }
+
+  openEditProfile(): void {
+    this.draftStudent = { ...this.student };
+    this.isEditing = true;
+  }
+
+  closeEditProfile(): void {
+    this.isEditing = false;
+  }
+
+  saveProfile(): void {
+    this.student = { ...this.student, ...this.draftStudent };
+    this.isEditing = false;
   }
 
   logout(): void {
