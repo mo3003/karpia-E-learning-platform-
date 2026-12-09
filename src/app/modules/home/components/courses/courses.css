@@ -1,0 +1,14 @@
+:host ::ng-deep .category-select {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  border-radius: 6px;
+  background: white;
+}
+:host ::ng-deep .category-select .p-select-label {
+  font-size: 12px;
+  padding: 12px;
+}
+.category-dropdown-panel {
+  z-index: 99999 !important;
+}

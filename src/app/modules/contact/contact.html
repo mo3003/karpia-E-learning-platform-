@@ -1,0 +1,101 @@
+<!-- Contact Hero -->
+<section class="contact-hero px-6 pb-20 pt-10">
+  <div class="mx-auto max-w-7xl">
+    <h1 class="text-3xl font-bold text-white md:text-4xl">
+      Contact Us
+    </h1>
+  </div>
+</section>
+<!-- Contact Information and Form -->
+<section class="relative bg-white px-6 pb-16">
+  <div class="mx-auto grid max-w-6xl gap-12 md:grid-cols-2">
+    <!-- Contact Information -->
+    <div class="pt-10 md:pt-14">
+      <div class="mb-8 flex items-center gap-4">
+        <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-gray-400 text-2xl text-gray-600">
+          ◷
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-purple-900">
+            We're Here To
+          </h2>
+          <h3 class="text-lg font-bold text-orange-500">
+            Provide 24X7 Support
+          </h3>
+        </div>
+      </div>
+      <p class="mb-6 max-w-md text-sm leading-6 text-gray-500">
+        Suspendisse ac mauris interdum, luctus lectus eget, condimentum arcu. Pellentesque laoreet congue accumsan.
+      </p>
+      <div class="space-y-4 text-sm text-gray-600">
+        <div>
+          <p class="font-semibold text-gray-800">Call: <a href="tel:+85510229105" class="hover:text-orange-500">
+            +855 10 229 105
+          </a></p>
+        </div>
+        <div>
+          <p class="font-semibold text-gray-800">Email: <a href="mailto:admin@gmail.com" class="hover:text-orange-500">
+            admin@gmail.com
+          </a></p>
+        </div>
+        <div>
+          <p class="font-semibold text-gray-800">Address:
+            #1159 National Road 2, Khan Mean Chey, Phnom Penh, Cambodia
+          </p>
+        </div>
+      </div>
+    </div>
+    <!-- Contact Form Card -->
+    <div class="contact-form-card relative z-10 mx-auto -mt-10 w-full max-w-md rounded-xl bg-white p-5 shadow-xl md:-mt-10">
+      <img
+        src="/img/contact.png"
+        alt="Karpia cybersecurity support illustration"
+        class="mb-4 h-40 w-full rounded-lg bg-purple-50 object-contain"
+      />
+      <form class="space-y-3">
+        <input
+          type="text"
+          name="name"
+          placeholder="First Name"
+          class="contact-input"
+        />
+        <input
+          type="text"
+          name="lastName"
+          placeholder="Last Name"
+          class="contact-input"
+        />
+        <input
+          type="email"
+          name="email"
+          placeholder="Email Id"
+          class="contact-input"
+        />
+        <textarea
+          name="message"
+          rows="5"
+          placeholder="Message"
+          class="contact-input resize-none"
+        ></textarea>
+        <button
+          type="button"
+          class="flex w-full items-center justify-center gap-2 rounded-full bg-orange-500 py-3 text-xs font-semibold uppercase text-white transition hover:bg-orange-600"
+        >
+          Send Message
+          <span>→</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+<!-- Real Google Map -->
+<section class="w-full">
+  <iframe
+    [src]="mapUrl"
+    class="h-[350px] w-full border-0 md:h-[450px]"
+    loading="lazy"
+    allowfullscreen
+    referrerpolicy="strict-origin-when-cross-origin"
+    title="Karpia Office Location"
+  ></iframe>
+</section>
