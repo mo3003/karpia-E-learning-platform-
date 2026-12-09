@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -30,6 +30,7 @@ export class CourseDetails implements OnInit {
   private readonly chapterService = inject(CourseChapterService);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   private categoryMap = new Map<number, string>();
   private embedUrlCache = new Map<string, SafeResourceUrl>();
@@ -166,6 +167,7 @@ export class CourseDetails implements OnInit {
             this.chapters = [];
             this.chapterErrorMessage = '';
             this.relatedCourses = [];
+            this.cdr.markForCheck();
             return of(null);
           }
 
@@ -187,6 +189,7 @@ export class CourseDetails implements OnInit {
             }),
             finalize(() => {
               this.isLoading = false;
+              this.cdr.markForCheck();
             })
           );
         }),
@@ -201,7 +204,10 @@ export class CourseDetails implements OnInit {
             : (response as CourseDetailResponse['data'] & Course);
 
         this.course = payload ?? null;
-        if (!this.course) return;
+        if (!this.course) {
+          this.cdr.markForCheck();
+          return;
+        }
 
         this.loadChapters(this.course.id);
 
@@ -212,6 +218,7 @@ export class CourseDetails implements OnInit {
         } else {
           this.loadRelatedCourses(this.course.categoryId, this.course.id);
         }
+        this.cdr.markForCheck();
       });
   }
 
@@ -225,12 +232,14 @@ export class CourseDetails implements OnInit {
         timeout({ first: 10000 }),
         finalize(() => {
           this.isLoadingChapters = false;
+          this.cdr.markForCheck();
         }),
         takeUntilDestroyed(this.destroyRef)
       )
       .subscribe({
         next: (chapters) => {
           this.chapters = chapters;
+          this.cdr.markForCheck();
         },
         error: (error: { status?: number }) => {
           this.chapters = [];
@@ -238,6 +247,7 @@ export class CourseDetails implements OnInit {
             error.status === 401 || error.status === 403
               ? 'The server denied access to these lessons. Sign in again and check that your account is allowed to view this course.'
               : 'Could not load this course’s lessons. Please try again later.';
+          this.cdr.markForCheck();
         },
       });
   }
