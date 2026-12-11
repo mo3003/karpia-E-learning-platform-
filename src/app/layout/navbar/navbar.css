@@ -2,3 +2,10 @@
   display: block;
   width: 100%;
 }
+
+.mobile-menu {
+  max-height: calc(100dvh - 4rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: env(safe-area-inset-bottom);
+}
