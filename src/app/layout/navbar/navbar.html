@@ -74,7 +74,7 @@
                 (click)="profileMenuOpen = false"
                 class="flex flex-col items-center px-4 py-3 hover:bg-purple-50">
                 @if (user.avatar) {
-                  <img [src]="user.avatar" [alt]="user.name"
+                  <img [src]="user.avatar" [alt]="user.username || user.name"
                     class="mb-2 h-10 w-10 rounded-full object-cover" />
                 } @else {
                   <span class="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-purple-100 text-lg font-semibold text-purple-800">
@@ -82,7 +82,7 @@
                   </span>
                 }
                 <span class="text-sm font-semibold text-gray-800">
-                  {{ user.name }}
+                  {{ user.username || user.name }}
                 </span>
               </a>
               <a routerLink="/student/profile"
@@ -165,7 +165,7 @@
           <a routerLink="/student/profile"
             (click)="mobileMenuOpen = false"
             class="rounded-lg px-4 py-3 font-semibold text-gray-800 hover:bg-purple-50">
-            Profile – {{ user.name }}
+            Profile – {{ user.username || user.name }}
           </a>
           <a routerLink="/student/profile"
             (click)="mobileMenuOpen = false"
