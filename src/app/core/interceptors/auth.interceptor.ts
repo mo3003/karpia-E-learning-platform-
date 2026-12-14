@@ -9,7 +9,10 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   // The course catalogue is public. Keep its request unauthenticated even
   // when a student already has a session.
   const requestPath = req.url.split('?')[0].replace(/\/+$/, '');
-  if (req.method === 'GET' && requestPath === '/api/v1/courses') {
+  if (
+    (req.method === 'GET' && requestPath === '/api/v1/courses') ||
+    requestPath === '/api/v1/auth/login/student'
+  ) {
     return next(req);
   }
 

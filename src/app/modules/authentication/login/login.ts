@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { finalize } from 'rxjs';
 import { AuthService } from '../../../services/auth.service';
 
 @Component({
@@ -12,7 +13,7 @@ import { AuthService } from '../../../services/auth.service';
 })
 export class Login {
   showPassword = false;
-  isSubmitting = false;
+  isSubmitting = signal(false);
   errorMessage = '';
   successMessage = '';
   noticeMessage = '';
@@ -37,7 +38,7 @@ export class Login {
     }
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
+      password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(100)]],
       rememberMe: [false],
     });
     if (this.authService.isAuthenticated) {
@@ -61,16 +62,15 @@ export class Login {
       this.loginForm.markAllAsTouched();
       return;
     }
-    this.isSubmitting = true;
+    this.isSubmitting.set(true);
     const { email, password } = this.loginForm.value;
     this.authService.login(email, password)
+    .pipe(finalize(() => this.isSubmitting.set(false)))
     .subscribe({
       next: () => {
-        this.isSubmitting = false;
         this.router.navigateByUrl(this.getReturnUrl());
       },
       error: (error) => {
-        this.isSubmitting = false;
         this.applyLoginError(error);
       },
     });
@@ -93,27 +93,20 @@ export class Login {
       this.errorMessage = 'Cannot reach the server. Check your internet connection and try again.';
       return;
     }
-    if ([400, 401, 403, 422].includes(error?.status)) {
-      const backendMessage = String(error?.error?.message ?? error?.error?.error ?? '').toLowerCase();
-      const emailRejected = /email|username/.test(backendMessage);
-      const passwordRejected = /password/.test(backendMessage);
-      const message = backendMessage.includes('password')
-        ? 'This password was not accepted. Check it and try again.'
-        : backendMessage.includes('email') || backendMessage.includes('username')
-          ? 'This email was not found. Check it and try again.'
-          : 'The email or password is incorrect. Check it and try again.';
-
-      if (emailRejected && !passwordRejected) {
-        this.setServerError('email', message);
-      } else if (passwordRejected && !emailRejected) {
-        this.setServerError('password', message);
-      } else {
-        this.setServerError('email', message);
-        this.setServerError('password', message);
+    const response = error?.error;
+    const fieldErrors = response?.errors;
+    if (fieldErrors && typeof fieldErrors === 'object') {
+      let handled = false;
+      for (const field of ['email', 'password'] as const) {
+        const message = fieldErrors[field];
+        if (typeof message === 'string' && message.trim()) {
+          this.setServerError(field, message);
+          handled = true;
+        }
       }
-      return;
+      if (handled) return;
     }
-    const backendMessage = error?.error?.message ?? error?.error?.error;
+    const backendMessage = response?.message ?? response?.error;
     if (typeof backendMessage === 'string' && backendMessage.trim()) {
       this.errorMessage = backendMessage;
       return;
