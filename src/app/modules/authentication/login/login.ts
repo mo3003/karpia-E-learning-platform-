@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
-import { timeout, finalize } from 'rxjs';
 
 @Component({
   selector: 'app-login',
@@ -56,6 +55,8 @@ export class Login {
   onLogin(): void {
     this.errorMessage = '';
     this.successMessage = '';
+    this.clearServerError('email');
+    this.clearServerError('password');
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
       return;
@@ -63,30 +64,73 @@ export class Login {
     this.isSubmitting = true;
     const { email, password } = this.loginForm.value;
     this.authService.login(email, password)
-    .pipe(
-      timeout({ first: 2000 }),
-      finalize(() => {
-        this.isSubmitting = false;
-      })
-    )
     .subscribe({
       next: () => {
+        this.isSubmitting = false;
         this.router.navigateByUrl(this.getReturnUrl());
       },
       error: (error) => {
-        console.error('Login error:', error);
-        console.log('HTTP status:', error.status);
-        if ([400, 401, 403, 422].includes(error.status)) {
-            this.errorMessage = 'Incorrect email or password. Please try again.';
-        } else if (error.name === 'TimeoutError') {
-            this.errorMessage = 'Login request timed out. Please try again.';
-        } else if (error.status === 0) {
-            this.errorMessage = 'Unable to connect to the server.';
-        } else {
-            this.errorMessage = 'Login failed. Please try again.';
-        }
+        this.isSubmitting = false;
+        this.applyLoginError(error);
       },
     });
+  }
+
+  clearServerError(field: 'email' | 'password'): void {
+    const control = this.loginForm.get(field);
+    if (!control?.errors?.['serverInvalid']) return;
+    const { serverInvalid: _serverInvalid, ...remainingErrors } = control.errors;
+    control.setErrors(Object.keys(remainingErrors).length ? remainingErrors : null);
+    this.errorMessage = '';
+  }
+
+  private applyLoginError(error: any): void {
+    if (error?.name === 'TimeoutError') {
+      this.errorMessage = 'The server did not respond in time. Check your connection and try again.';
+      return;
+    }
+    if (error?.status === 0) {
+      this.errorMessage = 'Cannot reach the server. Check your internet connection and try again.';
+      return;
+    }
+    if ([400, 401, 403, 422].includes(error?.status)) {
+      const backendMessage = String(error?.error?.message ?? error?.error?.error ?? '').toLowerCase();
+      const emailRejected = /email|username/.test(backendMessage);
+      const passwordRejected = /password/.test(backendMessage);
+      const message = backendMessage.includes('password')
+        ? 'This password was not accepted. Check it and try again.'
+        : backendMessage.includes('email') || backendMessage.includes('username')
+          ? 'This email was not found. Check it and try again.'
+          : 'The email or password is incorrect. Check it and try again.';
+
+      if (emailRejected && !passwordRejected) {
+        this.setServerError('email', message);
+      } else if (passwordRejected && !emailRejected) {
+        this.setServerError('password', message);
+      } else {
+        this.setServerError('email', message);
+        this.setServerError('password', message);
+      }
+      return;
+    }
+    const backendMessage = error?.error?.message ?? error?.error?.error;
+    if (typeof backendMessage === 'string' && backendMessage.trim()) {
+      this.errorMessage = backendMessage;
+      return;
+    }
+    if (typeof error?.message === 'string' && error.message.includes('did not include an authentication token')) {
+      const message = 'The email or password is incorrect. Check both and try again.';
+      this.setServerError('email', message);
+      this.setServerError('password', message);
+      return;
+    }
+    this.errorMessage = 'We could not sign you in. Please try again in a moment.';
+  }
+
+  private setServerError(field: 'email' | 'password', message: string): void {
+    const control = this.loginForm.get(field);
+    control?.setErrors({ ...control.errors, serverInvalid: message });
+    control?.markAsTouched();
   }
   private getReturnUrl(): string {
     const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
