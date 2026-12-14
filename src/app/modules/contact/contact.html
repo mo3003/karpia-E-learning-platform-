@@ -52,37 +52,62 @@
         alt="Karpia cybersecurity support illustration"
         class="mb-4 h-40 w-full rounded-lg bg-purple-50 object-contain"
       />
-      <form class="space-y-3">
+      <form class="space-y-3" [formGroup]="contactForm" (ngSubmit)="sendMessage()" novalidate>
+        @if (successMessage()) {
+          <p class="rounded-md bg-green-50 px-3 py-2 text-sm text-green-700" role="status" aria-live="polite">
+            {{ successMessage() }}
+          </p>
+        }
+        @if (errorMessage()) {
+          <p class="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700" role="alert" aria-live="assertive">
+            {{ errorMessage() }}
+          </p>
+        }
         <input
           type="text"
-          name="name"
-          placeholder="First Name"
+          formControlName="fullName"
+          placeholder="Full Name"
           class="contact-input"
         />
-        <input
-          type="text"
-          name="lastName"
-          placeholder="Last Name"
-          class="contact-input"
-        />
+        @if (contactForm.get('fullName')?.touched && contactForm.get('fullName')?.errors?.['required']) {
+          <p class="text-xs text-red-600">Full name is required.</p>
+        }
         <input
           type="email"
-          name="email"
-          placeholder="Email Id"
+          formControlName="email"
+          placeholder="Email"
           class="contact-input"
         />
+        @if (contactForm.get('email')?.touched && contactForm.get('email')?.invalid) {
+          <p class="text-xs text-red-600">Enter a valid email address.</p>
+        }
+        <input
+          type="text"
+          formControlName="subject"
+          placeholder="Subject"
+          class="contact-input"
+        />
+        @if (contactForm.get('subject')?.touched && contactForm.get('subject')?.errors?.['required']) {
+          <p class="text-xs text-red-600">Subject is required.</p>
+        }
         <textarea
-          name="message"
+          formControlName="message"
           rows="5"
           placeholder="Message"
           class="contact-input resize-none"
         ></textarea>
+        @if (contactForm.get('message')?.touched && contactForm.get('message')?.errors?.['required']) {
+          <p class="text-xs text-red-600">Message is required.</p>
+        }
         <button
-          type="button"
-          class="flex w-full items-center justify-center gap-2 rounded-full bg-orange-500 py-3 text-xs font-semibold uppercase text-white transition hover:bg-orange-600"
+          type="submit"
+          [disabled]="isSubmitting()"
+          class="flex w-full items-center justify-center gap-2 rounded-full bg-orange-500 py-3 text-xs font-semibold uppercase text-white transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          Send Message
-          <span>→</span>
+          {{ isSubmitting() ? 'Sending...' : 'Send Message' }}
+          @if (!isSubmitting()) {
+            <span>→</span>
+          }
         </button>
       </form>
     </div>
