@@ -1,12 +1,33 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, Observable, tap, timeout } from 'rxjs';
+import { BehaviorSubject, Observable, catchError, of, switchMap, tap, timeout } from 'rxjs';
 
 export interface User {
   id?: number;
+  studentId?: number;
   name: string;
+  username?: string;
   email: string;
   avatar?: string;
+  phoneNumber?: string;
+  address?: string;
+  gender?: string | null;
+}
+
+export interface StudentProfileResponse {
+  id?: number;
+  studentId?: number;
+  userId?: number;
+  name?: string;
+  username?: string;
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  phoneNumber?: string;
+  address?: string;
+  gender?: string | null;
+  avatar?: string;
+  data?: StudentProfileResponse;
 }
 export interface StudentRegisterRequest {
   username: string;
@@ -86,7 +107,7 @@ export class AuthService {
           `${this.apiUrl}/login/student`,
           { email, password }
         )
-        .pipe(timeout({ first: 2000 })),
+        .pipe(timeout({ first: 3000 })),
       email
     );
   }
@@ -95,6 +116,37 @@ export class AuthService {
     return this.http.post<StudentRegisterResponse>(
       `${this.apiUrl}/register/student`,
       data
+    );
+  }
+
+  getMyProfile(): Observable<StudentProfileResponse> {
+    return this.http.get<StudentProfileResponse>('/api/v1/users/me').pipe(
+      tap((response) => this.syncCurrentUser(response.data ?? response))
+    );
+  }
+
+  private syncCurrentUser(profile: StudentProfileResponse): void {
+    const currentUser = this.currentUser;
+    if (!currentUser) return;
+    const fullName = [profile.firstName, profile.lastName].filter(Boolean).join(' ');
+    const updatedUser: User = {
+      ...currentUser,
+      name: fullName || profile.name || currentUser.name,
+      username: profile.username || currentUser.username,
+      email: profile.email || currentUser.email,
+      phoneNumber: profile.phoneNumber || currentUser.phoneNumber,
+      gender: profile.gender ?? currentUser.gender,
+    };
+    localStorage.setItem('kapiaUser', JSON.stringify(updatedUser));
+    this.currentUserSubject.next(updatedUser);
+  }
+
+  updateMyProfile(profile: Pick<StudentProfileResponse, 'username' | 'firstName' | 'lastName' | 'gender' | 'phoneNumber'>): Observable<StudentProfileResponse> {
+    return this.http.put<StudentProfileResponse>('/api/v1/users/me', profile).pipe(
+      switchMap((updated) =>
+        this.getMyProfile().pipe(catchError(() => of(updated)))
+      ),
+      timeout({ first: 10000 })
     );
   }
 
@@ -114,9 +166,14 @@ export class AuthService {
           fallbackEmail;
         const user: User = {
           id: userData.id ?? userData.userId ?? userData.studentId,
+          studentId: userData.studentId ?? userData.id,
           name,
+          username: userData.username,
           email: userData.email || fallbackEmail,
           avatar: userData.avatar,
+          phoneNumber: userData.phoneNumber,
+          address: userData.address,
+          gender: userData.gender,
         };
         const token =
           (typeof payload.token === 'string'

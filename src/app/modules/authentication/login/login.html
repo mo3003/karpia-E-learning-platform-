@@ -15,6 +15,11 @@
     @if (noticeMessage) {
       <p class="mb-4 text-center text-sm text-purple-700">{{ noticeMessage }}</p>
     }
+    @if (errorMessage) {
+      <p class="mb-5 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-center text-sm font-semibold text-red-800" role="alert" aria-live="assertive">
+        {{ errorMessage }}
+      </p>
+    }
     <!-- Divider -->
     <div class="my-7 flex items-center gap-4 text-sm text-[#999999] before:h-px before:flex-1 before:bg-[#eeeeee] after:h-px after:flex-1 after:bg-[#eeeeee]">
       Or
@@ -26,10 +31,11 @@
         <input
           type="email"
           formControlName="email"
+          (input)="clearServerError('email')"
           placeholder="Enter Your Email"
           class="box-border h-[52px] w-full rounded-full border-none bg-[#f3f3f3] px-6 text-base outline-none focus:ring-1 focus:ring-[#67449a]"
         />
-        @if (email?.invalid && email?.touched) {
+        @if ((email?.errors?.['required'] || email?.errors?.['email']) && email?.touched) {
           <p class="mt-2 px-4 text-sm text-red-500">
             @if (email?.errors?.['required']) {
               Email is required.
@@ -38,6 +44,9 @@
             }
           </p>
         }
+        @if (email?.errors?.['serverInvalid']) {
+          <p class="mt-2 px-4 text-sm text-red-600" role="alert">{{ email?.errors?.['serverInvalid'] }}</p>
+        }
       </div>
       <!-- Password -->
       <div class="mb-6">
@@ -45,6 +54,7 @@
           <input
             [type]="showPassword ? 'text' : 'password'"
             formControlName="password"
+            (input)="clearServerError('password')"
             placeholder="Password"
             class="box-border h-[52px] w-full rounded-full border-none bg-[#f3f3f3] px-6 pr-20 text-base outline-none focus:ring-1 focus:ring-[#67449a]"
           />
@@ -56,14 +66,19 @@
             {{ showPassword ? 'Hide' : 'Show' }}
           </button>
         </div>
-        @if (password?.invalid && password?.touched) {
+        @if ((password?.errors?.['required'] || password?.errors?.['minlength'] || password?.errors?.['maxlength']) && password?.touched) {
           <p class="mt-2 px-4 text-sm text-red-500">
             @if (password?.errors?.['required']) {
               Password is required.
             } @else if (password?.errors?.['minlength']) {
-              Password must contain at least 6 characters.
+              Password must contain at least 8 characters.
+            } @else if (password?.errors?.['maxlength']) {
+              Password must be no longer than 100 characters.
             }
           </p>
+        }
+        @if (password?.errors?.['serverInvalid']) {
+          <p class="mt-2 px-4 text-sm text-red-600" role="alert">{{ password?.errors?.['serverInvalid'] }}</p>
         }
       </div>
       <!-- Remember Me -->
@@ -83,12 +98,6 @@
           Forgot Password?
         </a>
       </div>
-      <!-- Error Message -->
-      @if (errorMessage) {
-        <p class="mb-4 text-center text-sm text-red-500" role="alert" aria-live="assertive">
-          {{ errorMessage }}
-        </p>
-      }
       <!-- Success Message -->
       @if (successMessage) {
         <p class="mb-4 text-center text-sm text-green-600">
@@ -98,16 +107,21 @@
       <!-- Login Button -->
       <button
         type="submit"
-        [disabled]="loginForm.invalid || isSubmitting"
+        [disabled]="loginForm.invalid || isSubmitting()"
         class="flex h-[52px] w-full cursor-pointer items-center justify-center rounded-full bg-[#49358c] text-base font-semibold text-white transition-colors hover:bg-[#35236f] disabled:cursor-not-allowed disabled:opacity-50"
       >
-        @if (isSubmitting) {
+        @if (isSubmitting()) {
           <span class="mr-2 h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent"></span>
           SIGNING IN...
         } @else {
           LOGIN
         }
       </button>
+      @if (isSubmitting()) {
+        <p class="mt-3 text-center text-sm text-gray-600" role="status">
+          Checking your login details…
+        </p>
+      }
     </form>
     <!-- Divider -->
     <div class="my-7 flex items-center gap-4 text-sm text-[#999999] before:h-px before:flex-1 before:bg-[#eeeeee] after:h-px after:flex-1 after:bg-[#eeeeee]">

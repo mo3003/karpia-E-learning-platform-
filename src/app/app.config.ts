@@ -42,7 +42,7 @@ export const appConfig: ApplicationConfig = {
         options: {
           darkModeSelector: 'none'
         },
-        
+
       }
     })
   ]
