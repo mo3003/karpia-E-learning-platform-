@@ -19,7 +19,7 @@
             {{ student.name ? student.name.charAt(0).toUpperCase() : '?' }}
           </div>
           <div class="mt-4 text-center">
-            <h2 class="text-xl font-bold text-gray-900">{{ student.name }}</h2>
+            <h2 class="text-xl font-bold text-gray-900">{{ student.username || student.name }}</h2>
             <p class="text-sm text-purple-700">{{ student.role }}</p>
           </div>
 
@@ -38,6 +38,10 @@
             <div>
               <p class="text-sm text-gray-500">Full Name</p>
               <p class="mt-2 font-semibold text-gray-800">{{ student.name }}</p>
+            </div>
+            <div>
+              <p class="text-sm text-gray-500">Username</p>
+              <p class="mt-2 font-semibold text-gray-800">{{ student.username }}</p>
             </div>
             <div>
               <p class="text-sm text-gray-500">Email Address</p>
@@ -84,7 +88,7 @@
 
       <div class="mb-7 flex justify-center">
         <div class="flex h-20 w-20 items-center justify-center rounded-full bg-purple-100 text-3xl font-bold text-purple-700">
-          {{ draftStudent.name ? draftStudent.name.charAt(0).toUpperCase() : '?' }}
+          {{ draftStudent.firstName ? draftStudent.firstName.charAt(0).toUpperCase() : '?' }}
         </div>
       </div>
 
@@ -95,38 +99,51 @@
       <form (ngSubmit)="saveProfile()">
         <div class="grid gap-5 sm:grid-cols-2">
           <label class="block text-sm text-slate-700">
-            Name
+            Username
             <input
-              name="name"
-              [(ngModel)]="draftStudent.name"
+              name="username"
+              [(ngModel)]="draftStudent.username"
               required
               class="mt-2 block w-full rounded-md border-0 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none ring-1 ring-inset ring-slate-100 focus:ring-2 focus:ring-purple-500"
             />
           </label>
           <label class="block text-sm text-slate-700">
-            E-mail
+            First name
             <input
-              name="email"
-              type="email"
-              [(ngModel)]="draftStudent.email"
+              name="firstName"
+              [(ngModel)]="draftStudent.firstName"
               required
               class="mt-2 block w-full rounded-md border-0 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none ring-1 ring-inset ring-slate-100 focus:ring-2 focus:ring-purple-500"
             />
+          </label>
+          <label class="block text-sm text-slate-700">
+            Last name
+            <input
+              name="lastName"
+              [(ngModel)]="draftStudent.lastName"
+              required
+              class="mt-2 block w-full rounded-md border-0 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none ring-1 ring-inset ring-slate-100 focus:ring-2 focus:ring-purple-500"
+            />
+          </label>
+          <label class="block text-sm text-slate-700">
+            Gender
+            <select
+              name="gender"
+              [(ngModel)]="draftStudent.gender"
+              class="mt-2 block w-full rounded-md border-0 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none ring-1 ring-inset ring-slate-100 focus:ring-2 focus:ring-purple-500"
+            >
+              <option value="">Select gender</option>
+              <option value="FEMALE">Female</option>
+              <option value="MALE">Male</option>
+              <option value="OTHER">Other</option>
+            </select>
           </label>
           <label class="block text-sm text-slate-700">
             Phone number
             <input
-              name="phone"
+              name="phoneNumber"
               type="tel"
-              [(ngModel)]="draftStudent.phone"
-              class="mt-2 block w-full rounded-md border-0 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none ring-1 ring-inset ring-slate-100 focus:ring-2 focus:ring-purple-500"
-            />
-          </label>
-          <label class="block text-sm text-slate-700">
-            Address
-            <input
-              name="address"
-              [(ngModel)]="draftStudent.address"
+              [(ngModel)]="draftStudent.phoneNumber"
               class="mt-2 block w-full rounded-md border-0 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none ring-1 ring-inset ring-slate-100 focus:ring-2 focus:ring-purple-500"
             />
           </label>

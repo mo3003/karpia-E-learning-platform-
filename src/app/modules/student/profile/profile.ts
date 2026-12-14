@@ -19,12 +19,22 @@ export class Profile implements OnInit {
   saveSuccessMessage = '';
   student = {
     name: '',
+    username: '',
+    firstName: '',
+    lastName: '',
     email: '',
     phone: '',
+    gender: '',
     address: '',
     role: 'Student'
   };
-  draftStudent = { ...this.student };
+  draftStudent = {
+    username: '',
+    firstName: '',
+    lastName: '',
+    gender: '',
+    phoneNumber: '',
+  };
 
   constructor(
     private authService: AuthService,
@@ -52,19 +62,30 @@ export class Profile implements OnInit {
   }
 
   private applyProfile(profile: StudentProfileResponse): void {
-    const name = profile.name || [profile.firstName, profile.lastName].filter(Boolean).join(' ') || profile.username;
+    const firstName = profile.firstName || this.student.firstName;
+    const lastName = profile.lastName || this.student.lastName;
+    const name = profile.name || [firstName, lastName].filter(Boolean).join(' ') || profile.username;
     this.student = {
       ...this.student,
       name: name || this.student.name,
+      username: profile.username || this.student.username,
+      firstName,
+      lastName,
       email: profile.email || this.student.email,
       phone: profile.phoneNumber || this.student.phone,
+      gender: profile.gender || this.student.gender,
       address: profile.address || this.student.address,
     };
-    this.draftStudent = { ...this.student };
   }
 
   openEditProfile(): void {
-    this.draftStudent = { ...this.student };
+    this.draftStudent = {
+      username: this.student.username,
+      firstName: this.student.firstName,
+      lastName: this.student.lastName,
+      gender: this.student.gender,
+      phoneNumber: this.student.phone,
+    };
     this.saveErrorMessage = '';
     this.saveSuccessMessage = '';
     this.isEditing = true;
@@ -79,17 +100,23 @@ export class Profile implements OnInit {
     this.saveErrorMessage = '';
     this.saveSuccessMessage = '';
     this.isSaving = true;
-    const nameParts = this.draftStudent.name.trim().split(/\s+/);
-    const firstName = nameParts.shift() ?? '';
-    const lastName = nameParts.join(' ');
     this.authService.updateMyProfile({
-      firstName,
-      lastName,
-      email: this.draftStudent.email,
-      phoneNumber: this.draftStudent.phone,
+      username: this.draftStudent.username,
+      firstName: this.draftStudent.firstName,
+      lastName: this.draftStudent.lastName,
+      gender: this.draftStudent.gender || null,
+      phoneNumber: this.draftStudent.phoneNumber,
     }).subscribe({
       next: (response) => {
-        this.student = { ...this.student, ...this.draftStudent };
+        this.student = {
+          ...this.student,
+          username: this.draftStudent.username,
+          firstName: this.draftStudent.firstName,
+          lastName: this.draftStudent.lastName,
+          name: [this.draftStudent.firstName, this.draftStudent.lastName].filter(Boolean).join(' '),
+          gender: this.draftStudent.gender,
+          phone: this.draftStudent.phoneNumber,
+        };
         this.applyProfile(response?.data ?? response ?? {});
         this.isSaving = false;
         this.isEditing = false;

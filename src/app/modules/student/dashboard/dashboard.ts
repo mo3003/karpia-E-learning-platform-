@@ -1,6 +1,7 @@
 
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-student-dashboard',
@@ -11,7 +12,11 @@ import { RouterLink } from '@angular/router';
 })
 export class Dashboard {
 
-  studentName = 'Nichole Perkins';
+  studentName: string;
+
+  constructor(authService: AuthService) {
+    this.studentName = authService.currentUser?.name ?? 'Student';
+  }
 
   enrolledCourses = [
     {

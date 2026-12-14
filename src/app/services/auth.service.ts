@@ -6,6 +6,7 @@ export interface User {
   id?: number;
   studentId?: number;
   name: string;
+  username?: string;
   email: string;
   avatar?: string;
   phoneNumber?: string;
@@ -119,10 +120,28 @@ export class AuthService {
   }
 
   getMyProfile(): Observable<StudentProfileResponse> {
-    return this.http.get<StudentProfileResponse>('/api/v1/users/me');
+    return this.http.get<StudentProfileResponse>('/api/v1/users/me').pipe(
+      tap((response) => this.syncCurrentUser(response.data ?? response))
+    );
   }
 
-  updateMyProfile(profile: Pick<StudentProfileResponse, 'firstName' | 'lastName' | 'email' | 'phoneNumber'>): Observable<StudentProfileResponse> {
+  private syncCurrentUser(profile: StudentProfileResponse): void {
+    const currentUser = this.currentUser;
+    if (!currentUser) return;
+    const fullName = [profile.firstName, profile.lastName].filter(Boolean).join(' ');
+    const updatedUser: User = {
+      ...currentUser,
+      name: fullName || profile.name || currentUser.name,
+      username: profile.username || currentUser.username,
+      email: profile.email || currentUser.email,
+      phoneNumber: profile.phoneNumber || currentUser.phoneNumber,
+      gender: profile.gender ?? currentUser.gender,
+    };
+    localStorage.setItem('kapiaUser', JSON.stringify(updatedUser));
+    this.currentUserSubject.next(updatedUser);
+  }
+
+  updateMyProfile(profile: Pick<StudentProfileResponse, 'username' | 'firstName' | 'lastName' | 'gender' | 'phoneNumber'>): Observable<StudentProfileResponse> {
     return this.http.put<StudentProfileResponse>('/api/v1/users/me', profile).pipe(
       switchMap((updated) =>
         this.getMyProfile().pipe(catchError(() => of(updated)))
@@ -149,6 +168,7 @@ export class AuthService {
           id: userData.id ?? userData.userId ?? userData.studentId,
           studentId: userData.studentId ?? userData.id,
           name,
+          username: userData.username,
           email: userData.email || fallbackEmail,
           avatar: userData.avatar,
           phoneNumber: userData.phoneNumber,
