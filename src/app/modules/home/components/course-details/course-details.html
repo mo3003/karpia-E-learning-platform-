@@ -16,19 +16,19 @@
   </section>
 } @else {
   <!-- Course Hero -->
-  <section class="relative bg-[#351344] px-6 pb-0 pt-12">
+  <section class="relative bg-[#351344] px-4 pb-0 pt-8 sm:px-6 sm:pt-12">
     <div class="relative z-10 mx-auto max-w-5xl translate-y-12">
       <img
         [src]="mediaUrl(course.thumbnailUrl) || '/img/course-1.png'"
         [alt]="course.title"
         (error)="onImageError($event)"
-        class="h-64 w-full rounded-xl object-cover shadow-xl md:h-[420px]"
+        class="h-44 w-full rounded-xl object-cover shadow-xl sm:h-64 md:h-[420px]"
       />
     </div>
   </section>
 
   <!-- Course Information -->
-  <section class="bg-white px-6 pb-12 pt-20">
+  <section class="bg-white px-4 pb-12 pt-20 sm:px-6">
     <div class="mx-auto max-w-4xl text-center">
       <span class="mb-3 inline-block rounded-full bg-purple-100 px-3 py-1 text-xs font-medium text-purple-700">
         {{ getCategoryName(course.categoryId) }}
@@ -55,7 +55,7 @@
 
   <!-- Course Chapters -->
   @if (isLoadingChapters || chapterErrorMessage || chapters.length > 0) {
-    <section class="bg-white px-6 pb-16 pt-6">
+    <section class="bg-white px-4 pb-12 pt-6 sm:px-6 sm:pb-16">
       <div class="mx-auto max-w-3xl">
         @if (isLoadingChapters) {
           <p class="py-5 text-center text-sm text-gray-500">Loading course lessons...</p>
@@ -119,13 +119,13 @@
           Related <span class="text-orange-500">Courses</span>
         </h2>
 
-        <div class="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-6 sm:gap-y-9 lg:grid-cols-3">
           @for (related of relatedCourses; track related.id) {
             <article
               class="group flex min-w-0 cursor-pointer flex-col"
               [routerLink]="['/courses', related.id]"
             >
-              <div class="mb-3 h-40 overflow-hidden rounded-xl bg-gray-100">
+              <div class="mb-3 h-28 overflow-hidden rounded-xl bg-gray-100 sm:h-40">
                 <img
                   [src]="mediaUrl(related.thumbnailUrl) || '/img/course-1.png'"
                   [alt]="related.title"

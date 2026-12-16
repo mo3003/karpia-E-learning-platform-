@@ -1,3 +1,8 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+
+.category-dropdown-panel .p-select-option {
+  font-size: 11px;
+  line-height: 1.25;
+}

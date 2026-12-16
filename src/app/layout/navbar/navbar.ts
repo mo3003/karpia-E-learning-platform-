@@ -12,7 +12,6 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 export class Navbar {
   user$;
   profileMenuOpen = false;
-  mobileMenuOpen = false;
   constructor(
     private authService: AuthService,
     private router: Router
@@ -29,7 +28,6 @@ export class Navbar {
   }
   logout(): void {
     this.profileMenuOpen = false;
-    this.mobileMenuOpen = false;
     this.authService.logout();
     this.router.navigate(['/login']);
   }

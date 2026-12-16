@@ -2,3 +2,7 @@
   display: block;
   width: 100%;
 }
+
+.footer-nav-row {
+  justify-content: safe center;
+}
