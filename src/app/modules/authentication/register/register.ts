@@ -1,11 +1,8 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import {
-  AuthService,
-  StudentRegisterRequest,
-  StudentRegisterResponse,
-} from '../../../services/auth.service';
+import { AuthService } from '../../../services/auth.service';
+import { StudentRegisterRequest, StudentRegisterResponse } from '../../../model/auth.model';
 
 @Component({
   selector: 'app-register',

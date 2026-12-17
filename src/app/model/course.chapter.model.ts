@@ -15,3 +15,11 @@ export interface ApiResponse<T> {
   timestamp?: string;
   errors?: unknown;
 }
+export interface CreateCourseChapterPayload {
+  courseId: number;
+  title: string;
+  contentUrl: string;
+  chapterOrder: number;
+}
+
+export type UpdateCourseChapterPayload = Partial<CreateCourseChapterPayload>;

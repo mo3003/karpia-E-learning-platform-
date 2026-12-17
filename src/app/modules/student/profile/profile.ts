@@ -1,7 +1,8 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { AuthService, StudentProfileResponse } from '../../../services/auth.service';
+import { AuthService } from '../../../services/auth.service';
+import { StudentProfileResponse } from '../../../model/auth.model';
 
 @Component({
   selector: 'app-student-profile',

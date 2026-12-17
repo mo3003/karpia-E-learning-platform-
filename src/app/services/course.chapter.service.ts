@@ -1,17 +1,9 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
-import { ApiResponse, CourseChapter } from '../model/course.chapter.model';
+import { ApiResponse, CourseChapter, CreateCourseChapterPayload, UpdateCourseChapterPayload } from '../model/course.chapter.model';
 import { environment } from '../environment/environment';
 
-export interface CreateCourseChapterPayload {
-  courseId: number;
-  title: string;
-  contentUrl: string;
-  chapterOrder: number;
-}
-
-export type UpdateCourseChapterPayload = Partial<CreateCourseChapterPayload>;
 
 @Injectable({
   providedIn: 'root',
