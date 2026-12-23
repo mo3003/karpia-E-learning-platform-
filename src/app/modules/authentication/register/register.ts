@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { finalize, map, switchMap, tap } from 'rxjs';
 import { AuthService } from '../../../services/auth.service';
 import { StudentRegisterRequest, StudentRegisterResponse } from '../../../model/auth.model';
 
@@ -12,6 +13,7 @@ import { StudentRegisterRequest, StudentRegisterResponse } from '../../../model/
   templateUrl: './register.html',
 })
 export class Register {
+  readonly isSubmitting = signal(false);
   showPassword = false;
   showConfirmPassword = false;
   username = '';
@@ -36,6 +38,7 @@ export class Register {
     }
   }
   onRegister(): void {
+    if (this.isSubmitting()) return;
     this.errorMessage = '';
     if (this.password !== this.confirmPassword) {
       this.errorMessage = 'Passwords do not match.';
@@ -61,30 +64,69 @@ export class Register {
       gender: this.gender,
     };
 
-    this.authService.register(data).subscribe({
-      next: (response: StudentRegisterResponse) => {
-        console.log('Registration successful:', response);
-        // Registration does not return a session token, so sign in with the
-        // newly created credentials before opening the profile.
-        this.authService.login(data.email, data.password).subscribe({
-          next: () => this.router.navigateByUrl(this.getReturnUrl()),
-          error: () => this.router.navigate(['/login'], {
-            queryParams: { registered: 'true' },
-          }),
+    let registrationCreated = false;
+    this.isSubmitting.set(true);
+    this.authService.register(data).pipe(
+      tap(() => registrationCreated = true),
+      switchMap((response: StudentRegisterResponse) =>
+        this.authService.sendEmailOtp(data.email).pipe(
+          map(() => response),
+        ),
+      ),
+      finalize(() => this.isSubmitting.set(false)),
+    ).subscribe({
+      next: () => {
+        this.router.navigate(['/verify-email'], {
+          queryParams: { email: data.email },
         });
       },
       error: (error) => {
         console.error('Registration error:', error);
+        if (registrationCreated) {
+          this.router.navigate(['/verify-email'], {
+            queryParams: {
+              email: data.email,
+              sendError: error.error?.message || 'Account created, but the verification email could not be sent.',
+            },
+          });
+          return;
+        }
+        const message = error.error?.message;
+        const status = error.status ?? error.error?.statusCode;
+        if (
+          status === 403 &&
+          typeof message === 'string' &&
+          /verify your email address before registering/i.test(message)
+        ) {
+          this.authService.rememberPendingRegistration(data);
+          this.isSubmitting.set(true);
+          this.authService.sendEmailOtp(data.email)
+            .pipe(finalize(() => this.isSubmitting.set(false)))
+            .subscribe({
+              next: () => this.router.navigate(['/verify-email'], {
+                queryParams: {
+                  email: data.email,
+                  ...(this.route.snapshot.queryParamMap.get('returnUrl')
+                    ? { returnUrl: this.route.snapshot.queryParamMap.get('returnUrl')! }
+                    : {}),
+                },
+              }),
+              error: (sendError) => this.router.navigate(['/verify-email'], {
+                queryParams: {
+                  email: data.email,
+                  sendError: sendError.error?.message || 'Could not send the verification email.',
+                  ...(this.route.snapshot.queryParamMap.get('returnUrl')
+                    ? { returnUrl: this.route.snapshot.queryParamMap.get('returnUrl')! }
+                    : {}),
+                },
+              }),
+            });
+          return;
+        }
         this.errorMessage =
-          error.error?.message || 'Could not create your account. Please try again.';
+          message || 'Could not create your account. Please try again.';
       },
     });
   }
 
-  private getReturnUrl(): string {
-    const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
-    return returnUrl?.startsWith('/') && !returnUrl.startsWith('//')
-      ? returnUrl
-      : '/home';
-  }
 }

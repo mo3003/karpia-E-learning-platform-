@@ -17,6 +17,7 @@ export class Login {
   errorMessage = '';
   successMessage = '';
   noticeMessage = '';
+  socialNotice = '';
   registerQueryParams: Record<string, string> = {};
   // Login Form
   loginForm: FormGroup;
@@ -28,6 +29,9 @@ export class Login {
   ) {
     if (this.route.snapshot.queryParamMap.get('registered') === 'true') {
       this.successMessage = 'Account created. Please log in to continue.';
+    }
+    if (this.route.snapshot.queryParamMap.get('verified') === 'true') {
+      this.successMessage = 'Email verified. You can now log in.';
     }
     if (this.route.snapshot.queryParamMap.has('returnUrl')) {
       this.noticeMessage = 'Please log in to view this course.';
@@ -74,6 +78,10 @@ export class Login {
         this.applyLoginError(error);
       },
     });
+  }
+
+  onSocialLogin(provider: 'Google' | 'Facebook'): void {
+    this.socialNotice = `${provider} sign-in will be available after OAuth is connected.`;
   }
 
   clearServerError(field: 'email' | 'password'): void {

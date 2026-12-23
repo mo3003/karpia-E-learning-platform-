@@ -1,0 +1,53 @@
+<main class="verify-page">
+  <section class="verify-card" aria-labelledby="verify-title">
+    <h1 id="verify-title">Verification Code</h1>
+    <p class="description">
+      We sent a 6-digit code to
+      @if (email) { <span class="email">{{ email }}</span> }
+      @else { your email address }
+    </p>
+
+    <form (ngSubmit)="verify()">
+      <div class="code-inputs" aria-label="6-digit verification code">
+        @for (digit of digits; track $index) {
+          <input
+            #digitInput
+            type="text"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="6"
+            [value]="digit"
+            [attr.aria-label]="'Code digit ' + ($index + 1)"
+            (input)="onDigitInput($index, $event)"
+            (keydown)="onDigitKeydown($index, $event)"
+          />
+        }
+      </div>
+
+      <p class="resend-timer" aria-live="polite">
+        @if (resendCountdown() > 0) {
+          Resend code available in <strong>{{ resendCountdown() }}s</strong>
+        } @else {
+          You can request a new code now.
+        }
+      </p>
+
+      @if (errorMessage) {
+        <p class="error-message" role="alert">{{ errorMessage }}</p>
+      }
+      @if (successMessage) {
+        <p class="success-message" role="status">{{ successMessage }}</p>
+      }
+
+      <button class="verify-button" type="submit" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Verifying…' : 'Verify Account' }}
+      </button>
+    </form>
+
+    <button class="resend-button" type="button" (click)="resendCode()" [disabled]="resendCountdown() > 0 || isResending() || isSubmitting()">
+      {{ isResending() ? 'Sending…' : 'Resend code' }}
+    </button>
+
+    <p class="back-link"><a routerLink="/register">Back to registration</a></p>
+  </section>
+</main>

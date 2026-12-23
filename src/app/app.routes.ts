@@ -2,6 +2,8 @@ import { Routes } from '@angular/router';
 import { Login } from './modules/authentication/login/login';
 import { Home } from './modules/home/home';
 import { Register } from './modules/authentication/register/register';
+import { VerifyEmail } from './modules/authentication/verify-email/verify-email';
+import { ForgotPassword } from './modules/authentication/forgot-password/forgot-password';
 import { Dashboard } from './modules/student/dashboard/dashboard';
 import { Profile } from './modules/student/profile/profile';
 import { CourseDetails } from './modules/home/components/course-details/course-details';
@@ -40,6 +42,14 @@ export const routes: Routes = [
   {
     path: 'register',
     component: Register
+  },
+  {
+    path: 'verify-email',
+    component: VerifyEmail
+  },
+  {
+    path: 'forgot-password',
+    component: ForgotPassword
   },
   {
     path: 'student/dashboard',

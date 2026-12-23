@@ -2,12 +2,14 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, catchError, of, switchMap, tap, timeout } from 'rxjs';
 import { User, LoginResponse, StudentRegisterRequest, StudentRegisterResponse, StudentProfileResponse } from '../model/auth.model';
+import { ApiResponse } from '../model/api-respone.model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
   private apiUrl = '/api/v1/auth';
+  private pendingRegistration: StudentRegisterRequest | null = null;
   private currentUserSubject = new BehaviorSubject<User | null>(
     this.getSavedUser()
   );
@@ -46,6 +48,38 @@ export class AuthService {
       `${this.apiUrl}/register/student`,
       data
     );
+  }
+
+  rememberPendingRegistration(data: StudentRegisterRequest): void {
+    this.pendingRegistration = data;
+  }
+
+  getPendingRegistration(): StudentRegisterRequest | null {
+    return this.pendingRegistration;
+  }
+
+  clearPendingRegistration(): void {
+    this.pendingRegistration = null;
+  }
+
+  sendEmailOtp(email: string): Observable<ApiResponse<null>> {
+    return this.http.post<ApiResponse<null>>(`${this.apiUrl}/otp/send`, { email });
+  }
+
+  verifyEmail(email: string, code: string): Observable<ApiResponse<null>> {
+    return this.verifyOtp(email, code);
+  }
+
+  verifyOtp(email: string, otp: string): Observable<ApiResponse<null>> {
+    return this.http.post<ApiResponse<null>>(`${this.apiUrl}/otp/verify`, { email, otp });
+  }
+
+  resetPassword(email: string, otp: string, newPassword: string): Observable<ApiResponse<null>> {
+    return this.http.post<ApiResponse<null>>(`${this.apiUrl}/reset-password`, {
+      email,
+      otp,
+      newPassword,
+    });
   }
 
   getMyProfile(): Observable<StudentProfileResponse> {

@@ -170,10 +170,15 @@
       <!-- Register Button -->
       <button
         type="submit"
-        [disabled]="registerForm.invalid"
-        class="h-[42px] w-full rounded-full bg-[#49358c] text-[13px] font-semibold text-white transition hover:bg-[#35236f] disabled:cursor-not-allowed disabled:opacity-50"
+        [disabled]="registerForm.invalid || isSubmitting()"
+        class="flex h-[42px] w-full items-center justify-center gap-2 rounded-full bg-[#49358c] text-[13px] font-semibold text-white transition hover:bg-[#35236f] disabled:cursor-not-allowed disabled:opacity-50"
       >
-        CREATE ACCOUNT
+        @if (isSubmitting()) {
+          <span class="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" aria-hidden="true"></span>
+          CREATING ACCOUNT…
+        } @else {
+          CREATE ACCOUNT
+        }
       </button>
     </form>
     <!-- Login Link -->
