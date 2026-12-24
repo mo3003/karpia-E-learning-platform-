@@ -45,6 +45,11 @@ export interface StudentRegisterResponse {
   phoneNumber: string;
   gender: string | null;
 }
+export interface ResetPasswordRequest {
+  email: string;
+  newPassword: string;
+  confirmPassword: string;
+}
 
 export interface LoginPayload {
   token?: string | {

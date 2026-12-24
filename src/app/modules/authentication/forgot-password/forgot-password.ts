@@ -37,13 +37,16 @@ export class ForgotPassword implements OnDestroy {
   sendCode(): void {
     this.errorMessage = '';
     this.successMessage = '';
+    this.email = this.email.trim();
     if (!this.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email)) {
       this.errorMessage = 'Enter a valid email address.';
       return;
     }
 
     this.isSubmitting.set(true);
-    this.authService.sendEmailOtp(this.email)
+    this.otp = '';
+    this.otpDigits = ['', '', '', '', '', ''];
+    this.authService.sendPasswordResetOtp(this.email)
       .pipe(finalize(() => this.isSubmitting.set(false)))
       .subscribe({
         next: (response) => {
@@ -68,7 +71,7 @@ export class ForgotPassword implements OnDestroy {
     }
 
     this.isSubmitting.set(true);
-    this.authService.verifyOtp(this.email, this.otp)
+    this.authService.verifyPasswordResetOtp(this.email, this.otp)
       .pipe(finalize(() => this.isSubmitting.set(false)))
       .subscribe({
         next: (response) => {
@@ -82,6 +85,7 @@ export class ForgotPassword implements OnDestroy {
   }
 
   savePassword(): void {
+    if (this.step !== 'password') return;
     this.errorMessage = '';
     this.successMessage = '';
     if (this.newPassword.length < 8 || this.newPassword.length > 100) {
@@ -94,7 +98,11 @@ export class ForgotPassword implements OnDestroy {
     }
 
     this.isSubmitting.set(true);
-    this.authService.resetPassword(this.email, this.otp, this.newPassword)
+    this.authService.resetPassword({
+      email: this.email,
+      newPassword: this.newPassword,
+      confirmPassword: this.confirmPassword,
+    })
       .pipe(finalize(() => this.isSubmitting.set(false)))
       .subscribe({
         next: (response) => {
