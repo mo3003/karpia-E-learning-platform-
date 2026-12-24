@@ -4,8 +4,8 @@ import { Home } from './modules/home/home';
 import { Register } from './modules/authentication/register/register';
 import { VerifyEmail } from './modules/authentication/verify-email/verify-email';
 import { GoogleLinkVerify } from './modules/authentication/google-link-verify/google-link-verify';
+import { AuthCallback } from './modules/authentication/auth-callback/auth-callback';
 import { ForgotPassword } from './modules/authentication/forgot-password/forgot-password';
-import { Dashboard } from './modules/student/dashboard/dashboard';
 import { Profile } from './modules/student/profile/profile';
 import { CourseDetails } from './modules/home/components/course-details/course-details';
 import { Courses } from './modules/home/components/courses/courses';
@@ -41,6 +41,10 @@ export const routes: Routes = [
     component: Login
   },
   {
+    path: 'auth/callback',
+    component: AuthCallback
+  },
+  {
     path: 'register',
     component: Register
   },
@@ -55,11 +59,6 @@ export const routes: Routes = [
   {
     path: 'forgot-password',
     component: ForgotPassword
-  },
-  {
-    path: 'student/dashboard',
-    component: Dashboard,
-    canActivate: [authGuard]
   },
   {
     path: 'student/profile',

@@ -54,6 +54,7 @@ export interface LoginPayload {
     expiresIn?: number;
   };
   accessToken?: string;
+  refreshToken?: string;
   jwt?: string;
   user?: User;
   id?: number;
@@ -69,6 +70,24 @@ export interface LoginPayload {
 
 export interface LoginResponse extends LoginPayload {
   data?: LoginPayload;
+}
+
+export interface GoogleExchangeResponse {
+  type?: 'LoginSuccess' | 'VerificationRequired' | 'login_success' | 'verification_required' | string;
+  status?: 'LoginSuccess' | 'VerificationRequired' | 'login_success' | 'verification_required' | string;
+  result?: 'LoginSuccess' | 'VerificationRequired' | 'login_success' | 'verification_required' | string;
+  data?: LoginPayload & Partial<GoogleLinkChallenge> & {
+    type?: string;
+    authResponse?: LoginPayload;
+  };
+  challengeId?: string;
+  email?: string;
+  expiresIn?: number;
+  token?: LoginPayload['token'];
+  accessToken?: string;
+  refreshToken?: string;
+  jwt?: string;
+  user?: User;
 }
 
 export interface GoogleLinkChallenge {

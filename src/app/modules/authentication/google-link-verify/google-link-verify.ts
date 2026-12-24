@@ -68,7 +68,7 @@ export class GoogleLinkVerify implements OnInit, OnDestroy {
         next: () => {
           this.otp = '';
           this.authService.clearGoogleLinkChallenge();
-          this.router.navigateByUrl('/student/dashboard');
+          this.router.navigateByUrl('/');
         },
         error: (error) => {
           this.errorMessage = error?.error?.message || error?.message || 'We could not verify the code. Please try again.';

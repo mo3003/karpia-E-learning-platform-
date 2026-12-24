@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, catchError, of, switchMap, tap, timeout } from 'rxjs';
-import { User, LoginResponse, StudentRegisterRequest, StudentRegisterResponse, StudentProfileResponse, GoogleLinkChallenge } from '../model/auth.model';
+import { User, LoginResponse, StudentRegisterRequest, StudentRegisterResponse, StudentProfileResponse, GoogleLinkChallenge, GoogleExchangeResponse } from '../model/auth.model';
 import { ApiResponse } from '../model/api-respone.model';
 
 @Injectable({
@@ -41,6 +41,22 @@ export class AuthService {
         )
         .pipe(timeout({ first: 3000 })),
       email
+    );
+  }
+
+  exchangeGoogleCode(code: string): Observable<GoogleExchangeResponse> {
+    return this.http.post<GoogleExchangeResponse>(
+      `${this.apiUrl}/google/exchange`,
+      { code }
+    );
+  }
+
+  completeGoogleLogin(response: GoogleExchangeResponse): Observable<LoginResponse> {
+    const authResponse = response.data?.authResponse;
+    const loginResponse = (authResponse ?? response) as LoginResponse;
+    return this.saveSession(
+      of(loginResponse),
+      authResponse?.email ?? response.email ?? response.data?.email ?? ''
     );
   }
 
@@ -198,7 +214,7 @@ export class AuthService {
         localStorage.setItem('kapiaToken', token);
         const refreshToken = typeof payload.token === 'object'
           ? payload.token.refreshToken
-          : undefined;
+          : payload.refreshToken;
         if (refreshToken) localStorage.setItem('kapiaRefreshToken', refreshToken);
         else localStorage.removeItem('kapiaRefreshToken');
         localStorage.setItem('kapiaUser', JSON.stringify(user));
