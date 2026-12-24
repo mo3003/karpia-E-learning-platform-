@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, catchError, of, switchMap, tap, timeout } from 'rxjs';
-import { User, LoginResponse, StudentRegisterRequest, StudentRegisterResponse, StudentProfileResponse, GoogleLinkChallenge, GoogleExchangeResponse } from '../model/auth.model';
+import { User, LoginResponse, StudentRegisterRequest, StudentRegisterResponse, StudentProfileResponse, GoogleLinkChallenge, GoogleExchangeResponse, ResetPasswordRequest } from '../model/auth.model';
 import { ApiResponse } from '../model/api-respone.model';
 
 @Injectable({
@@ -122,6 +122,13 @@ export class AuthService {
     return this.http.post<ApiResponse<null>>(`${this.apiUrl}/otp/send`, { email });
   }
 
+  sendPasswordResetOtp(email: string): Observable<ApiResponse<null>> {
+    return this.http.post<ApiResponse<null>>(
+      `${this.apiUrl}/forgot-password`,
+      { email }
+    );
+  }
+
   verifyEmail(email: string, code: string): Observable<ApiResponse<null>> {
     return this.verifyOtp(email, code);
   }
@@ -130,12 +137,18 @@ export class AuthService {
     return this.http.post<ApiResponse<null>>(`${this.apiUrl}/otp/verify`, { email, otp });
   }
 
-  resetPassword(email: string, otp: string, newPassword: string, confirmPassword: string): Observable<ApiResponse<null>> {
+  verifyPasswordResetOtp(email: string, otp: string): Observable<ApiResponse<null>> {
+    return this.http.post<ApiResponse<null>>(
+      `${this.apiUrl}/forget-password/verify-otp`,
+      { email, otp }
+    );
+  }
+
+  resetPassword(request: ResetPasswordRequest): Observable<ApiResponse<null>> {
     return this.http.post<ApiResponse<null>>(`${this.apiUrl}/reset-password`, {
-      email,
-      otp,
-      newPassword,
-      confirmPassword,
+      email: request.email,
+      newPassword: request.newPassword,
+      confirmPassword: request.confirmPassword,
     });
   }
 
