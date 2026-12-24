@@ -130,11 +130,12 @@ export class AuthService {
     return this.http.post<ApiResponse<null>>(`${this.apiUrl}/otp/verify`, { email, otp });
   }
 
-  resetPassword(email: string, otp: string, newPassword: string): Observable<ApiResponse<null>> {
+  resetPassword(email: string, otp: string, newPassword: string, confirmPassword: string): Observable<ApiResponse<null>> {
     return this.http.post<ApiResponse<null>>(`${this.apiUrl}/reset-password`, {
       email,
       otp,
       newPassword,
+      confirmPassword,
     });
   }
 

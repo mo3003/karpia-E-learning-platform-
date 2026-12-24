@@ -24,6 +24,8 @@ export class ForgotPassword implements OnDestroy {
   otpDigits = ['', '', '', '', '', ''];
   newPassword = '';
   confirmPassword = '';
+  showNewPassword = false;
+  showConfirmPassword = false;
   errorMessage = '';
   successMessage = '';
   private countdownInterval: ReturnType<typeof setInterval> | null = null;
@@ -94,7 +96,7 @@ export class ForgotPassword implements OnDestroy {
     }
 
     this.isSubmitting.set(true);
-    this.authService.resetPassword(this.email, this.otp, this.newPassword)
+    this.authService.resetPassword(this.email, this.otp, this.newPassword, this.confirmPassword)
       .pipe(finalize(() => this.isSubmitting.set(false)))
       .subscribe({
         next: (response) => {
