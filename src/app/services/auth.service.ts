@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, catchError, of, switchMap, tap, timeout } from 'rxjs';
-import { User, LoginResponse, StudentRegisterRequest, StudentRegisterResponse, StudentProfileResponse } from '../model/auth.model';
+import { User, LoginResponse, StudentRegisterRequest, StudentRegisterResponse, StudentProfileResponse, GoogleLinkChallenge } from '../model/auth.model';
 import { ApiResponse } from '../model/api-respone.model';
 
 @Injectable({
@@ -9,6 +9,7 @@ import { ApiResponse } from '../model/api-respone.model';
 })
 export class AuthService {
   private apiUrl = '/api/v1/auth';
+  private readonly googleLinkChallengeKey = 'kapiaGoogleLinkChallenge';
   private pendingRegistration: StudentRegisterRequest | null = null;
   private currentUserSubject = new BehaviorSubject<User | null>(
     this.getSavedUser()
@@ -40,6 +41,45 @@ export class AuthService {
         )
         .pipe(timeout({ first: 3000 })),
       email
+    );
+  }
+
+  /** Keep the short-lived linking challenge in this tab only; never put it in a URL. */
+  rememberGoogleLinkChallenge(challenge: GoogleLinkChallenge): void {
+    sessionStorage.setItem(this.googleLinkChallengeKey, JSON.stringify({
+      ...challenge,
+      expiresAt: Date.now() + challenge.expiresIn * 1000,
+    }));
+  }
+
+  getGoogleLinkChallenge(): (GoogleLinkChallenge & { expiresAt: number }) | null {
+    const saved = sessionStorage.getItem(this.googleLinkChallengeKey);
+    if (!saved) return null;
+    try {
+      return JSON.parse(saved) as GoogleLinkChallenge & { expiresAt: number };
+    } catch {
+      this.clearGoogleLinkChallenge();
+      return null;
+    }
+  }
+
+  clearGoogleLinkChallenge(): void {
+    sessionStorage.removeItem(this.googleLinkChallengeKey);
+  }
+
+  verifyGoogleAccountLink(challengeId: string, otp: string): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${this.apiUrl}/google/link/verify`, {
+      challengeId,
+      otp,
+    }).pipe(
+      tap((response) => {
+        const payload = response.data ?? response;
+        if (!payload.token && !payload.accessToken && !payload.jwt) {
+          throw new Error('Google account linking response did not include an authentication token.');
+        }
+      }),
+      switchMap((response) => this.saveSession(of(response), '')),
+      tap(() => this.clearGoogleLinkChallenge())
     );
   }
 
@@ -156,6 +196,11 @@ export class AuthService {
         // Keep the application's canonical key clean of old test or legacy values.
         localStorage.removeItem('auth_token');
         localStorage.setItem('kapiaToken', token);
+        const refreshToken = typeof payload.token === 'object'
+          ? payload.token.refreshToken
+          : undefined;
+        if (refreshToken) localStorage.setItem('kapiaRefreshToken', refreshToken);
+        else localStorage.removeItem('kapiaRefreshToken');
         localStorage.setItem('kapiaUser', JSON.stringify(user));
         this.currentUserSubject.next(user);
       })
@@ -165,6 +210,8 @@ export class AuthService {
     localStorage.removeItem('kapiaToken');
     localStorage.removeItem('kapiaUser');
     localStorage.removeItem('auth_token');
+    localStorage.removeItem('kapiaRefreshToken');
+    this.clearGoogleLinkChallenge();
     this.currentUserSubject.next(null);
   }
 }

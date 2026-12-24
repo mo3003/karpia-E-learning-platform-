@@ -25,6 +25,8 @@ export class Register {
   phoneNumber = '';
   gender: string | null = null;
   errorMessage = '';
+  emailErrorMessage = '';
+  phoneErrorMessage = '';
   loginQueryParams: Record<string, string> = {};
   constructor(
     private router: Router,
@@ -40,6 +42,8 @@ export class Register {
   onRegister(): void {
     if (this.isSubmitting()) return;
     this.errorMessage = '';
+    this.emailErrorMessage = '';
+    this.phoneErrorMessage = '';
     if (this.password !== this.confirmPassword) {
       this.errorMessage = 'Passwords do not match.';
       return;
@@ -121,6 +125,14 @@ export class Register {
                 },
               }),
             });
+          return;
+        }
+        if (typeof message === 'string' && /phone/.test(message.toLowerCase()) && /(already|exist|taken|duplicate|registered)/i.test(message)) {
+          this.phoneErrorMessage = 'Phone number already exists.';
+          return;
+        }
+        if (typeof message === 'string' && /email/.test(message.toLowerCase()) && /(already|exist|taken|duplicate|registered)/i.test(message)) {
+          this.emailErrorMessage = 'Email already exists.';
           return;
         }
         this.errorMessage =

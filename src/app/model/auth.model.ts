@@ -70,3 +70,15 @@ export interface LoginPayload {
 export interface LoginResponse extends LoginPayload {
   data?: LoginPayload;
 }
+
+export interface GoogleLinkChallenge {
+  challengeId: string;
+  email: string;
+  expiresIn: number;
+}
+
+export interface GoogleLinkChallengeResponse {
+  success: boolean;
+  message: string;
+  data: GoogleLinkChallenge;
+}

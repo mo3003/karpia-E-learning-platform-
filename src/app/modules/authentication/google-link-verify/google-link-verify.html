@@ -1,0 +1,59 @@
+<main class="flex min-h-screen items-center justify-center bg-[#f5f5f5] px-4 py-10">
+  <section class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-[0_2px_16px_rgb(0_0_0_/_7%)] sm:p-10" aria-labelledby="verify-title">
+    <img class="mx-auto mb-5 h-20 w-20 object-contain" src="/img/logo.png" alt="KAPIA Logo" />
+    <h1 id="verify-title" class="text-center text-2xl font-bold text-[#241b3b] sm:text-3xl">Verify Your Email</h1>
+    <p class="mx-auto mt-4 max-w-md text-center text-sm leading-6 text-gray-600">
+      Your KarPia account already exists with this email address. To connect your Google account, please verify your email.
+    </p>
+
+    @if (email) {
+      <p class="mt-5 text-center text-sm text-gray-700">Verification email: <strong>{{ email }}</strong></p>
+    }
+
+    @if (challengeId) {
+      <form class="mt-7" (ngSubmit)="verify()">
+        <label for="google-link-otp" class="mb-2 block text-sm font-semibold text-gray-700">6-digit verification code</label>
+        <input
+          id="google-link-otp"
+          name="otp"
+          [(ngModel)]="otp"
+          type="text"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          maxlength="6"
+          pattern="[0-9]{6}"
+          (input)="onOtpInput($any($event.target).value)"
+          class="h-14 w-full rounded-xl border border-[#dedbe5] bg-[#faf9fc] px-4 text-center text-2xl tracking-[0.65em] text-[#241b3b] outline-none focus:border-[#67449a] focus:ring-2 focus:ring-[#67449a]/20"
+          aria-describedby="otp-countdown"
+          required
+        />
+        <p id="otp-countdown" class="mt-3 text-center text-sm text-gray-500" aria-live="polite">
+          @if (secondsRemaining() > 0) {
+            Code expires in <strong>{{ countdownMinutes }}:{{ countdownSeconds }}</strong>
+          } @else {
+            Verification session expired.
+          }
+        </p>
+        <button
+          type="submit"
+          [disabled]="isSubmitting() || secondsRemaining() <= 0 || otp.length !== 6"
+          class="mt-6 flex h-[52px] w-full items-center justify-center rounded-full bg-[#49358c] text-base font-semibold text-white transition hover:bg-[#35236f] disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {{ isSubmitting() ? 'VERIFYING…' : 'VERIFY' }}
+        </button>
+      </form>
+    }
+
+    @if (errorMessage) {
+      <p class="mt-5 rounded-lg bg-red-50 px-4 py-3 text-center text-sm text-red-700" role="alert">{{ errorMessage }}</p>
+    }
+
+    <button
+      type="button"
+      (click)="restartGoogleLogin()"
+      class="mt-6 h-[52px] w-full rounded-full border border-[#dedbe5] bg-white px-5 text-base font-semibold text-[#49358c] transition hover:bg-[#f8f7fb]"
+    >
+      Restart Google Login
+    </button>
+  </section>
+</main>

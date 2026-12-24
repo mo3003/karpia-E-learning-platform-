@@ -80,7 +80,17 @@ export class Login {
     });
   }
 
+  loginWithGoogle(): void {
+    this.authService.clearGoogleLinkChallenge();
+    window.location.href =
+      'https://displease-cardigan-silt.ngrok-free.dev/oauth2/authorization/google';
+  }
+
   onSocialLogin(provider: 'Google' | 'Facebook'): void {
+    if (provider === 'Google') {
+      this.loginWithGoogle();
+      return;
+    }
     this.socialNotice = `${provider} sign-in will be available after OAuth is connected.`;
   }
 

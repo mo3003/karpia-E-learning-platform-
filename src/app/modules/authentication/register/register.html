@@ -55,6 +55,7 @@
         type="email"
         name="email"
         [(ngModel)]="email"
+        (input)="emailErrorMessage = ''"
         placeholder="Enter Your Email"
         required
         email
@@ -72,6 +73,9 @@
           }
         </p>
       }
+      @if (emailErrorMessage) {
+        <p class="text-xs text-red-500" role="alert">{{ emailErrorMessage }}</p>
+      }
      <!-- Phone Number -->
       <input
         type="tel"
@@ -83,7 +87,7 @@
         maxlength="15"
         pattern="[0-9]{8,15}"
         inputmode="numeric"
-        (input)="phoneNumber = phoneNumber.replace(/[^0-9]/g, '')"
+        (input)="phoneNumber = phoneNumber.replace(/[^0-9]/g, ''); phoneErrorMessage = ''"
         #phoneInput="ngModel"
         class="h-[42px] w-full rounded-full bg-[#f3f3f3] px-4 text-[13px] outline-none focus:ring-1 focus:ring-[#67449a]"
       />
@@ -91,6 +95,9 @@
         <p class="text-xs text-red-500">
           Please enter a valid phone number.
         </p>
+      }
+      @if (phoneErrorMessage) {
+        <p class="text-xs text-red-500" role="alert">{{ phoneErrorMessage }}</p>
       }
       <!-- Gender -->
       <select

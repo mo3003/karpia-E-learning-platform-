@@ -3,6 +3,7 @@ import { Login } from './modules/authentication/login/login';
 import { Home } from './modules/home/home';
 import { Register } from './modules/authentication/register/register';
 import { VerifyEmail } from './modules/authentication/verify-email/verify-email';
+import { GoogleLinkVerify } from './modules/authentication/google-link-verify/google-link-verify';
 import { ForgotPassword } from './modules/authentication/forgot-password/forgot-password';
 import { Dashboard } from './modules/student/dashboard/dashboard';
 import { Profile } from './modules/student/profile/profile';
@@ -48,12 +49,17 @@ export const routes: Routes = [
     component: VerifyEmail
   },
   {
+    path: 'google-link/verify',
+    component: GoogleLinkVerify
+  },
+  {
     path: 'forgot-password',
     component: ForgotPassword
   },
   {
     path: 'student/dashboard',
-    component: Dashboard
+    component: Dashboard,
+    canActivate: [authGuard]
   },
   {
     path: 'student/profile',

@@ -9,6 +9,7 @@ import Aura from '@primeng/themes/aura';
 import { routes } from './app.routes';
 import { definePreset } from '@primeng/themes';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
+import { ngrokInterceptor } from './core/interceptors/ngrok.interceptor';
 
 const KarpiaTheme = definePreset(Aura, {
   semantic: {
@@ -33,7 +34,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideHttpClient(
-      withInterceptors([authInterceptor])
+      withInterceptors([ngrokInterceptor, authInterceptor])
     ),
     providePrimeNG({
       license: 'eyJpZCI6ImJmYTgxZTdkLTI1Y2EtNGY0Zi04NGNjLTRjYjE3MTk5OWJkOSIsInByb2R1Y3QiOiJwcmltZXVpIiwidGllciI6ImNvbW11bml0eSIsInR5cGUiOiJkZXYiLCJpYXQiOjE3OTYzNTc4OTksImV4cCI6MTgyNzg5Mzg5OX0.w-LrtB46phip5x2kkoB_wUdO4xLNc4x0n2GnRm3h5qm8BYuHVUeeV59NrWFT5imUkKlk6RwpN2JNmndr9oaLAA',
